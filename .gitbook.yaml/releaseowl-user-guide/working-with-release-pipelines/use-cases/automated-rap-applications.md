@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Automated RAP Applications
 
 **Release Pipelines**

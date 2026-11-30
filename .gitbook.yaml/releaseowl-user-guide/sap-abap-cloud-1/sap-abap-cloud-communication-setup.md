@@ -10,24 +10,7 @@ To access **SAP BTP ABAP Environment (ABAP Cloud)**, ensure the following:
 2. An ABAP Environment instance created in the relevant subaccount.
 3. Web access enabled with required role collections assigned to users.
 
-### 2. ABAP Cloud Setup- Step- by- Step Configuration Guide
-
-#### Step 1: Create a Service Key
-
-After successfully creating the ABAP Environment instance, follow these steps to generate a Service Key:
-
-1. Log in to the **SAP BTP Cockpit**.
-2. Navigate to your **Subaccount** → **Instances and Subscriptions**.
-3. Select the created **ABAP Environment** instance.
-4. Go to the **Service Keys** section.
-5. Click **Create Service Key**.
-6. Provide a name for the service key and click **Create**.
-
-<figure><img src="../../.gitbook/assets/image (15) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../../.gitbook/assets/image (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
-
-#### Step 2: Create Communication Keys&#x20;
+#### Step 1: Create Communication Keys&#x20;
 
 Communication keys must be created for the required **communication scenarios** in the ABAP Environment instance.
 

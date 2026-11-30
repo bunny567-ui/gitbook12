@@ -37,9 +37,9 @@ Similarly, create a credential for the **ABAP Cloud Environment**:
 * **Credential Name**: Enter a name as per your naming convention.
 * **Credential Type**: Select **ABAP Cloud Communication**.
 * **Scope**: Select **Global**.
-* **User Name**: Enter the **Outbound Communication User** created in the ABAP Cloud Communication Arrangement.
-* **Password**: Enter the password associated with the Outbound Communication User.
+* **User Name**: Enter the username from the abap section of the service key of your ABAP environment instance.
+* **Password**: Enter the password from the abap section of the same service key.
 
 3. Click **Save** to register the credential.
 
-<figure><img src="../../../.gitbook/assets/image (2289).png" alt=""><figcaption></figcaption></figure>
+<div><figure><img src="../../../.gitbook/assets/image (2289).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/image (2489).png" alt=""><figcaption></figcaption></figure></div>

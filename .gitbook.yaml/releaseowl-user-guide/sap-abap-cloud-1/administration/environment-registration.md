@@ -8,7 +8,7 @@ This section explains the process of registering SAP Cloud and SAP ABAP environm
 2. Navigate to **Environments**.
 3. Click **Register SAP Cloud Environment**.
 
-<figure><img src="../../../.gitbook/assets/image (41).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2480).png" alt=""><figcaption></figcaption></figure>
 
 **Provide the Following Details:**
 
@@ -29,14 +29,14 @@ This section explains the process of registering SAP Cloud and SAP ABAP environm
 11. **Environment Type**: Select the appropriate environment type (e.g., Development, Quality, Production).
 12. Click **Save** to register the SAP Cloud Environment.
 
-<figure><img src="../../../.gitbook/assets/image (39) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2481).png" alt=""><figcaption></figcaption></figure>
 
 ### SAP ABAP Environment Registration in ReleaseOwl
 
 1. Navigate to **SAP ABAP Environment** in the ReleaseOwl dashboard.
 2. Click **Register ABAP Environment**.
 
-<figure><img src="../../../.gitbook/assets/image (43).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2479).png" alt=""><figcaption></figcaption></figure>
 
 **Provide the Following Details:**
 
@@ -52,4 +52,4 @@ This section explains the process of registering SAP Cloud and SAP ABAP environm
 9. **Environment Type**: Select the appropriate environment type (e.g., Development).
 10. Click **Save** to complete the registration.
 
-<figure><img src="../../../.gitbook/assets/image (42).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2478).png" alt=""><figcaption></figcaption></figure>

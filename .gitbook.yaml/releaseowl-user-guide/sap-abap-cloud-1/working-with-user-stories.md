@@ -1,6 +1,6 @@
 # Working with User Stories
 
-A user story represents the changes to be delivered. The way changes are associated with a user story depends on the branching model used by the RAP application. User stories allow you to group and manage related changes that are deployed together through a [Release Pipeline.](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/working-with-release-pipelines/use-cases/automated-rap-applications)
+A user story represents the changes to be delivered. The way changes are associated with a user story depends on the branching model used by the RAP application. User stories allow you to group and manage related changes that are deployed together through a Release Pipeline.
 
 #### Add RAP Applications <a href="#add-mtar-applications" id="add-mtar-applications"></a>
 
@@ -39,10 +39,49 @@ Go to the user story's RAP Applications tab and use + Add to attach one or more 
 
 <div><figure><img src="../../.gitbook/assets/image (2281).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (2282).png" alt=""><figcaption></figcaption></figure></div>
 
-**Normal story — selecting commits**. The available commits are populated from the\
-application's development branch — the landscape row flagged “Development Branch”. Select the&#x20;commits required for this change; they are cherry-picked onto the target environment's branch during&#x20;promotion.
+**Normal story — selecting commits**
 
-<figure><img src="../../.gitbook/assets/image (2317).png" alt=""><figcaption></figcaption></figure>
+The **Source Reference** step lists the commits of the application's development branch, which is the landscape row flagged **Development Branch**. Select the commits this change needs. During promotion, ReleaseOwl cherry-picks them onto the target environment's branch.
+
+**Step 1: Review the available commits**
+
+The **Available Commits** list shows these columns:
+
+* **Commit ID:** The ID of the commit.
+* **Commit Message:** The message entered with the commit.
+* **Transport Request:** The transport request of the commit, read from the commit message.
+* **User Story:** The user story the commit is already assigned to.
+* **Commit Time:** The date and time of the commit.
+* **Commit By:** The user who made the commit.
+
+**Step 2: Find a commit**
+
+Use **Search by Author** or **Search by ID** to find a commit.
+
+**Step 3: Select the commits**
+
+Select the check box of each commit you need. The selected commits appear in **Selected Commits**.
+
+If a commit is already assigned to another user story, a **Warning** shows the commit and its user story:
+
+* Click **Add** to add the commit to this user story.
+* Click **Cancel** to leave the commit out.
+
+<figure><img src="../../.gitbook/assets/image (2490).png" alt=""><figcaption></figcaption></figure>
+
+**Step 4: Check your selection**
+
+Check the commits in **Selected Commits**. To remove a commit, click the **Delete** icon in the **Action** column.
+
+**Step 5: Finish**
+
+Click **Finish** to save the selected commits to the user story. Click **Back** to return to the previous step, or **Cancel** to close without saving.
+
+<figure><img src="../../.gitbook/assets/image (2493).png" alt=""><figcaption></figcaption></figure>
+
+{% hint style="info" %}
+**Note:** Validation (ATC) checks only the transport requests of the selected commits. Select commits that have a **Transport Request**. Commits without one, such as merge commits, are not included in the check.
+{% endhint %}
 
 #### Hotfix Story — Hotfix Branch
 
@@ -115,9 +154,48 @@ The following actions are available on the User Story toolbar:
 
 <div><figure><img src="../../.gitbook/assets/image (2311).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (2312).png" alt=""><figcaption></figcaption></figure></div>
 
-#### ABAP Checkout -RAP&#x20;
+#### ABAP Checkout -RAP
 
-If your [Release Pipeline](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/working-with-release-pipelines/use-cases/automated-rap-applications) includes an **ABAP Checkout** task, click **Checkout Log** to view the details of the checkout operation.
+* If your Release Pipeline includes an **ABAP Checkout** task, click **Checkout Log** to view the details of the checkout operation.
 
 <figure><img src="../../.gitbook/assets/image (2313).png" alt=""><figcaption></figcaption></figure>
 
+#### Validation Task-RAP
+
+If your Release Pipeline includes a **Validation** task, click **Validation Report** to see the results of the checks run on the user story's RAP applications.
+
+The **User Story Validation Report** shows:
+
+* **Validation Status:** The overall result of the validation, for example **Success**.
+* **Last Validated:** The date and time of the last validation.
+* **ABAP Cloud** tab: The results for each RAP application, listed by application name and branch. Expand an application to see two reports:
+  * **ATC Report:** The ATC findings for the transport requests of the selected commits. **Summary** shows the number of files checked and the total errors. **Files** lists each object with its number of errors.
+  * **AUnit Report:** The ABAP Unit test results.
+    * **Summary:** The number of **Tests**, **Failures**, **Errors** and **Skipped** tests, the **Success rate**, and the total **Time**. Failures are expected outcomes that the test assertions check for. Errors are unexpected problems during the test run.
+    * **Packages:** Each package tested, with its **Name**, **Tests**, **Errors**, **Failures**, **Skipped**, **Time(s)**, **Time Stamp** and **Host**.
+* **User Story Dependency Check** tab: The result of the dependency check for the user story.
+
+<div><figure><img src="../../.gitbook/assets/image (2491).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (2492).png" alt=""><figcaption></figcaption></figure></div>
+
+#### Merge Task-RAP
+
+If your Release Pipeline includes a **Merge** task, click **Merge Details** to see how the RAP application's changes were merged into the target branch.
+
+The **Merge Details** page shows the name of the RAP application in its title, and these fields:
+
+* **Description:** The description of the merge.
+* **Repository:** The Git repository of the RAP application.
+* **Branches:** The source branch and the target branch of the merge.
+* **Merge status:** The result of the merge.
+* **Merge Type:** How the changes were merged. **branch** merges the whole source branch into the target branch.
+* **Message:** The message returned by the merge.
+
+**Merge Details** lists each merged commit:
+
+* **Commit / File:** The commit ID. Expand a commit to see the files it changed, with the type of each change, for example **Modified**.
+* **Source Commit:** The commit in the source branch.
+* **Target Commit:** The resulting commit in the target branch.
+
+Click the refresh icon to load the latest status.
+
+<figure><img src="../../.gitbook/assets/image (2494).png" alt=""><figcaption></figcaption></figure>

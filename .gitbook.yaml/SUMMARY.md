@@ -141,6 +141,7 @@
     * [RAP Application](releaseowl-user-guide/sap-abap-cloud-1/rap-application/README.md)
       * [ATC Report](releaseowl-user-guide/sap-abap-cloud-1/rap-application/atc-report.md)
       * [ABAP Unit Test](releaseowl-user-guide/sap-abap-cloud-1/rap-application/abap-unit-test.md)
+    * [Automated RAP Applications](releaseowl-user-guide/sap-abap-cloud-1/automated-rap-applications.md)
     * [Working with User Stories](releaseowl-user-guide/sap-abap-cloud-1/working-with-user-stories.md)
   * [Working with Release Packages](releaseowl-user-guide/working-with-release-pipelines/README.md)
     * [Create Release Package with CPI](releaseowl-user-guide/working-with-release-packages/create-release-package-with-cpi.md)
