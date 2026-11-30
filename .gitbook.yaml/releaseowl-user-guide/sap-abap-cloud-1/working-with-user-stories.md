@@ -1,6 +1,6 @@
 # Working with User Stories
 
-A user story represents the changes to be delivered. The way changes are associated with a user story depends on the branching model used by the RAP application. User stories allow you to group and manage related changes that are deployed together through a Release Pipeline.
+A user story represents the changes to be delivered. The way changes are associated with a user story depends on the branching model used by the RAP application. User stories allow you to group and manage related changes that are deployed together through a [Release Pipeline.](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/sap-abap-cloud-1/automated-rap-applications)
 
 #### Add RAP Applications <a href="#add-mtar-applications" id="add-mtar-applications"></a>
 
@@ -149,20 +149,20 @@ The following actions are available on the User Story toolbar:
 
 <figure><img src="../../.gitbook/assets/image (2310).png" alt=""><figcaption></figcaption></figure>
 
-2. If the Release Pipeline includes a **Deployment** task, monitor the deployment status of the User Story.
+2. If the [Release Pipeline](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/sap-abap-cloud-1/automated-rap-applications) includes a **Deployment** task, monitor the deployment status of the User Story.
 3. Click **Deploy Logs** to view the deployment details.
 
 <div><figure><img src="../../.gitbook/assets/image (2311).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (2312).png" alt=""><figcaption></figcaption></figure></div>
 
 #### ABAP Checkout -RAP
 
-* If your Release Pipeline includes an **ABAP Checkout** task, click **Checkout Log** to view the details of the checkout operation.
+* If your [Release Pipeline](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/sap-abap-cloud-1/automated-rap-applications) includes an **ABAP Checkout** task, click **Checkout Log** to view the details of the checkout operation.
 
 <figure><img src="../../.gitbook/assets/image (2313).png" alt=""><figcaption></figcaption></figure>
 
 #### Validation Task-RAP
 
-If your Release Pipeline includes a **Validation** task, click **Validation Report** to see the results of the checks run on the user story's RAP applications.
+If your [Release Pipeline ](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/sap-abap-cloud-1/automated-rap-applications)includes a **Validation** task, click **Validation Report** to see the results of the checks run on the user story's RAP applications.
 
 The **User Story Validation Report** shows:
 
@@ -179,7 +179,7 @@ The **User Story Validation Report** shows:
 
 #### Merge Task-RAP
 
-If your Release Pipeline includes a **Merge** task, click **Merge Details** to see how the RAP application's changes were merged into the target branch.
+If your [Release Pipeline](https://releaseowl.gitbook.io/releaseowl-docs/releaseowl-user-guide/sap-abap-cloud-1/automated-rap-applications) includes a **Merge** task, click **Merge Details** to see how the RAP application's changes were merged into the target branch.
 
 The **Merge Details** page shows the name of the RAP application in its title, and these fields:
 
