@@ -41,15 +41,30 @@ This section explains the process of registering SAP Cloud and SAP ABAP environm
 **Provide the Following Details:**
 
 3. **Name**: Enter a name as per your environment naming convention.
-4. **SAP Cloud Environment**: Select the previously registered **SAP Cloud Environment** from the dropdown list.
-5. **ABAP Instance**: The ABAP service instance will be automatically populated based on the selected SAP Cloud Environment.
-6. **ABAP Service Key**: Once the ABAP instance is selected, the available Service Keys will be displayed. Select the required Service Key, which corresponds to **Software Component Integration (SAP\_COM\_0510)**.
-7. **Host URL**: Automatically populated based on the selected **Service Key**.
+4. **SAP Cloud Environment** (required): The SAP Cloud Environment of the ABAP instance. Select **None** if you don't use an SAP Cloud Environment, and enter the instance details yourself.
+5. **ABAP Instance Name** (required): The name of the ABAP environment instance in the SAP BTP cockpit.
+6. **ABAP Instance ID** (required): The **Instance ID** of the ABAP environment instance. In the SAP BTP cockpit, open the instance and copy the **Instance ID**.
+
+<figure><img src="../../../.gitbook/assets/image (2502).png" alt=""><figcaption></figcaption></figure>
+
+7. **Host URL** (required): The URL of the ABAP environment instance. It is the `url` in the service key of the instance.
 
 <figure><img src="../../../.gitbook/assets/image (2475).png" alt=""><figcaption></figcaption></figure>
 
-8. **ABAP Credential**: Select the previously registered ABAP credential from the dropdown list.
-9. **Environment Type**: Select the appropriate environment type (e.g., Development).
-10. Click **Save** to complete the registration.
+8. **ABAP Credential** (required): Select the **SAP\_COM\_0510** credential.
+9. **ATC Credential:** Select the **SAP\_COM\_0901** credential.
+10. **AUnit Credential:** Select the **SAP\_COM\_0735** credential.
+11. **Component Credential** (required): Select the **SAP\_COM\_0948** credential.
 
-<figure><img src="../../../.gitbook/assets/image (2478).png" alt=""><figcaption></figcaption></figure>
+{% hint style="info" %}
+**Note:**&#x49;f you leave **ATC Credential** or **AUnit Credential** empty, ReleaseOwl can't run ATC checks or ABAP Unit tests during validation in this environment.
+{% endhint %}
+
+12. **Environment Type**: Select the appropriate environment type (e.g., Development).
+13. Click **Save** to complete the registration.
+
+<figure><img src="../../../.gitbook/assets/image (2503).png" alt=""><figcaption></figcaption></figure>
+
+{% hint style="info" %}
+**Note:** To register the QA system, register a new ABAP environment by following the same steps. In the SAP BTP cockpit, open the QA ABAP environment instance and enter its **ABAP Instance Name**, **ABAP Instance ID**, and **Host URL**.
+{% endhint %}
