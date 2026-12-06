@@ -27,7 +27,7 @@ This section describes the process of registering system credentials in ReleaseO
 
 Each communication scenario has its own service key, with its own user name and password. Register one credential for each communication scenario.
 
-#### Register the SAP\_COM\_0510 credential <a href="#user-content-register-the-sap_com_0510-credential" id="user-content-register-the-sap_com_0510-credential"></a>
+##### Register the SAP\_COM\_0510 credential <a href="#user-content-register-the-sap_com_0510-credential" id="user-content-register-the-sap_com_0510-credential"></a>
 
 ReleaseOwl uses this credential for Git operations on software components, such as pull and checkout, and to read their execution logs.
 
