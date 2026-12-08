@@ -1,7 +1,3 @@
----
-hidden: true
----
-
 # Schedule
 
 The Schedules screen shows the deployments that are waiting for their scheduled time, and the automatic status checks of deployments that have timed out. Use it to see what will be deployed and when, and to change the time if needed. In the left menu, expand Monitoring (Beta) and click Schedules. The title shows the number of schedules in the list.
