@@ -5,7 +5,7 @@
 1. Navigate to **Build → SAP CPI Management**.
 2. Click **Add Packages** to synchronize packages from the registered **SAP Integration Suite** environment.
 
-<figure><img src="../../../.gitbook/assets/image (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (3) (1).png" alt=""><figcaption></figcaption></figure>
 
 3. The **CPI Packages** window displays the packages available in the environment. Use **Search** to find a package by name.
 4. Select the required packages and click **Add**.
@@ -25,7 +25,7 @@
     | **Modified On** | The date and time the package was last modified.                                          |
     | **Actions**     | Opens the package actions, such as **Sync Artifacts** and **Remove From Project**.        |
 
-<figure><img src="../../../.gitbook/assets/image (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 {% hint style="info" %}
 &#x20;**Note:** If the package does not appear right away, click **Refresh**, or check the status in **Sync History**.
@@ -48,7 +48,7 @@
 
 9. For these artifact types, ReleaseOwl generates the **Modified By** and **Modified On** details based on internal processing activity, indicating when the artifact was last processed or updated within the platform
 
-<figure><img src="../../../.gitbook/assets/image (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### **Sync History**
 
@@ -73,7 +73,7 @@ Click **Sync History** to view all synchronization activities for the **SAP CPI*
 2. Select **Sync Artifacts**.
 3. Click **Sync Artifacts** to retrieve artifacts associated with the selected package from the registered **SAP Integration Suite** environment.
 
-<figure><img src="../../../.gitbook/assets/image (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### **Remove From Project**
 
@@ -211,7 +211,7 @@ The **Compare Versions** option is used to compare two different versions of the
 
 The system will show a side-by-side comparison highlighting the differences between the selected versions.<br>
 
-<figure><img src="../../../.gitbook/assets/image (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### Assign User Story
 
@@ -273,6 +273,25 @@ To add or update a comment for a specific version of an artifact:
 
 ### Deployment History
 
-The **Deployment History** option displays the complete history of a package’s deployment activities. It provides detailed tracking of each artifact deployed within the package.
+The **Deployment History** option displays the complete history of a package’s deployment activities. The Deploy Logs window shows the result of a CPI deployment for each artifact. Open it from the deployment task of a user story or release package. At the top, Deployed Environment shows the CPI environment the artifacts were deployed to.
 
-<div><figure><img src="../../../.gitbook/assets/image (24) (1) (1).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/image (23) (1) (1).png" alt=""><figcaption></figcaption></figure></div>
+The **SAP CPI Artifacts** list displays one row for each artifact with the following details:
+
+* **Artifact Type:** The type of artifact, such as Integration Flow, Value Mapping, Message Mapping, Script Collection, or Package.
+* **Artifact Name:** The name of the artifact.
+* **Version:** The version of the artifact that was deployed.
+* **Package Name:** The name of the CPI package to which the artifact belongs.
+* **User Story:** The user story from which the artifact was deployed.
+* **Action:** The action performed on the artifact in the target environment:
+  * **Create:** The artifact did not exist in the target environment and was created.
+  * **Update:** The artifact already existed in the target environment and was replaced with the new version.
+  * **Delete:** The artifact was removed from the target environment.
+* **Upload Status:** Indicates whether the artifact was uploaded to the target environment: Success, Failed, or Skipped.
+* **Config Status:** Indicates whether the artifact configuration was updated: Success, No Changes (nothing to update), or NA (not applicable to this artifact type). Click the status to view the details.
+* **Deploy Status:** Indicates whether the artifact was successfully deployed in the target environment: Success, Failed, Timeout (no result received within the waiting period), or NA (not applicable, such as for a package). Click the status to view the details or error message.
+* **Already Deployed:** Indicates that the same version of the artifact was already deployed to the target environment and was not deployed again.
+* **Manual Completion:** Indicates that the artifact deployment was not successful or did not return a result, such as in the case of a timeout. Click the icon to mark the artifact as completed manually, for example, after verifying or deploying it directly in SAP CPI.
+
+Use **Filter** to search the list, the **Settings** icon to select the columns to display, and the **Export** icon to download the list.
+
+<div><figure><img src="../../../.gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/image (2).png" alt=""><figcaption></figcaption></figure></div>
