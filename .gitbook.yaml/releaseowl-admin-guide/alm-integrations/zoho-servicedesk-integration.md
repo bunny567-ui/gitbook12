@@ -37,7 +37,7 @@ Authorized URL:https://<region>.releaseowl.com/rateloginserver/api/oauth/accesst
 
 6. Open the **Client Secret** tab. Use the copy icons to copy the **Client ID** and **Client Secret**. You will need these credentials when configuring the OAuth connection in ReleaseOwl.
 
-<figure><img src="../../.gitbook/assets/image (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### Set Up OAuth Authentication in ReleaseOwl
 
@@ -60,12 +60,12 @@ Authorized URL:https://<region>.releaseowl.com/rateloginserver/api/oauth/accesst
     | Authorization URL   | <p>Each Zoho account is hosted in a specific data center region. The <strong>Zoho Accounts domain</strong>, <strong>Authorization URL</strong>, and <strong>Token URL</strong> vary depending on the region in which your account is hosted.</p><p></p><p>Refer to the image below to identify the appropriate <strong>Authorization URL</strong> and <strong>Token URL</strong> for your Zoho data center region.</p> |
     | OAuth Scope         | SDPOnDemand.requests.READ,SDPOnDemand.changes.READ,SDPOnDemand.projects.READ,SDPOnDemand.releases.READ,SDPOnDemand.setup.READ,SDPOnDemand.requests.UPDATE,SDPOnDemand.changes.UPDATE,SDPOnDemand.requests.CREATE,SDPOnDemand.changes.CREATE                                                                                                                                                                            |
 
-<div><figure><img src="../../.gitbook/assets/image (3) (1) (1).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (2461).png" alt=""><figcaption></figcaption></figure></div>
+<div><figure><img src="../../.gitbook/assets/image (3) (1) (1) (1).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (2461).png" alt=""><figcaption></figcaption></figure></div>
 
 4. After saving the credential, click **Generate Token**. You will be redirected to a Zoho authorization page.&#x20;
 5. Select **I allow … to access the above data** and click **Accept**. Once authorization is successful, a success message appears, confirming that the token has been generated successfully.
 
-<div><figure><img src="../../.gitbook/assets/image (2336).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (4) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure></div>
+<div><figure><img src="../../.gitbook/assets/image (2336).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../.gitbook/assets/image (4) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure></div>
 
 #### ReleaseOwl Project Settings
 
@@ -130,7 +130,7 @@ ReleaseOwl uses a filter to decide which ServiceDesk Plus requests to sync. The 
 3. Set **Type** to **Request** and paste the copied value into **Filter**.
 4. Click **Save**.
 
-<figure><img src="../../.gitbook/assets/image (2) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (2) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### **Integrating User Stories from Zoho Service Plus to ReleaseOwl**
 
@@ -168,11 +168,11 @@ A webhook enables ZohoServiceDesk Plus to notify ReleaseOwl when a request or ch
 
 1. In ServiceDesk Plus, navigate to **Setup**.
 
-<figure><img src="../../.gitbook/assets/image (5) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (5) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 2. Under Setup, select **Automation → Custom Actions → Webhooks** and click **New Webhook**.
 
-<figure><img src="../../.gitbook/assets/image (6) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (6) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 3. Configure the following webhook details:
 
@@ -186,7 +186,7 @@ A webhook enables ZohoServiceDesk Plus to notify ReleaseOwl when a request or ch
 
 4. Save the webhook. Create **one webhook per module** (requests, changes), each with its own  module value. The webhook shows in the Custom Actions list with **Trigger: 0**.
 
-<figure><img src="../../.gitbook/assets/image (2) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (2) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 ### Triggers
 
@@ -204,11 +204,11 @@ A webhook enables ZohoServiceDesk Plus to notify ReleaseOwl when a request or ch
 
 3. Under **Conditions**, select **Without condition**. SDP shows "Actions will be executed on all the requests".
 
-<figure><img src="../../.gitbook/assets/image (5).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (5) (1).png" alt=""><figcaption></figcaption></figure>
 
 4. Under **Actions**, click **Select Custom Actions → Webhook**.
 
-<figure><img src="../../.gitbook/assets/image (6).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (6) (1).png" alt=""><figcaption></figcaption></figure>
 
 5. In the **Select Webhook** pop-up, pick your webhook request and click **Select**. The webhook's URL, method and body now show under Actions.
 6. Click **Save**. SDP confirms with "Trigger details added".

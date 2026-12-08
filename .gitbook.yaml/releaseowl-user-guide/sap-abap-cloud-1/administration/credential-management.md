@@ -37,11 +37,11 @@ ReleaseOwl uses this credential for Git operations on software components, such 
 2. Open your ABAP environment instance and click **View Credentials**.
 3. Select the **SAP\_COM\_0510** service key.
 
-<figure><img src="../../../.gitbook/assets/image (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
 
 4. Open the **JSON** tab. In the **ABAP** section, note down the username and password.
 
-<figure><img src="../../../.gitbook/assets/image (3).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (3) (1).png" alt=""><figcaption></figcaption></figure>
 
 **Step 2: Register the credential in ReleaseOwl**
 
@@ -63,4 +63,4 @@ ReleaseOwl uses this credential for Git operations on software components, such 
 **Note:**&#x52;epeat the same steps to register credentials for **SAP\_COM\_0735**, **SAP\_COM\_0901**, and **SAP\_COM\_0948**.
 {% endhint %}
 
-<figure><img src="../../../.gitbook/assets/image (2) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/image (2) (1) (1).png" alt=""><figcaption></figcaption></figure>
