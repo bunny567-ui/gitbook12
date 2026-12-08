@@ -2,6 +2,38 @@
 
 The Schedules screen shows the deployments that are waiting for their scheduled time, and the automatic status checks of deployments that have timed out. Use it to see what will be deployed and when, and to change the time if needed. In the left menu, expand Monitoring (Beta) and click Schedules. The title shows the number of schedules in the list.
 
+### How Scheduled Deployment and Auto Refresh Work
+
+The schedules on this screen are created by deployment tasks. This section explains what happens in the deployment task and in the pipeline activity when Schedule or Enable auto refresh when deployment timeout is selected in the task's Advanced settings.
+
+#### Scheduled Deployment
+
+| Stage                                              | Deployment task                                                                                                                                                                                          | Pipeline activity                                                                                             |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| The user story or release package reaches the task | The task is not run straight away. It joins the deployment window for the next scheduled time.                                                                                                           | The task shows the status SCHEDULED, and the pipeline waits at this task.                                     |
+| Waiting for the scheduled time                     | All user stories and release packages that reach the task before the scheduled time wait in the same window. One that arrives less than 5 minutes before the scheduled time waits for the following one. | The pipeline stays at the task. You can see the waiting jobs on the Schedules screen under Monitoring (Beta). |
+| The scheduled time is reached                      | ReleaseOwl starts the deployments of the window, in the order in which they joined it.                                                                                                                   | The pipeline continues with the deployment, and the task shows the deployment result as usual.                |
+
+<figure><img src="../../../.gitbook/assets/image (2506).png" alt=""><figcaption></figcaption></figure>
+
+Deploy before the scheduled time: Click Force Continue on the deployment task in the pipeline activity. The user story is removed from the window and deployed straight away. Its job shows Cancelled on the Schedules screen, so it is not deployed a second time. The others keep waiting.
+
+<div><figure><img src="../../../.gitbook/assets/image (2507).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/image (2508).png" alt=""><figcaption></figcaption></figure></div>
+
+**Abort:** If you abort a pipeline that is waiting at the task, only that user story is removed from the window. Its job shows Cancelled, and the others are deployed as planned.
+
+#### Auto Refresh on Deployment Timeout
+
+| Stage                         | Deployment task                                                             | Pipeline activity                                                                                                    |
+| ----------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| The deployment times out      | The deployment takes longer than expected. ReleaseOwl starts auto refresh.  | The task is Suspended.                                                                                               |
+| Auto refresh is running       | ReleaseOwl checks the deployment status after every Refresh every interval. | The task stays suspended. You can follow each check on the Schedules screen, with Schedule Type set to Auto Refresh. |
+| Everything is deployed        | The checks stop.                                                            | The pipeline continues automatically.                                                                                |
+| A transport or artifact fails | The checks stop.                                                            | The deployment task fails.                                                                                           |
+| The Up to time is over        | The checks stop.                                                            | The task stays suspended. Complete it manually, as before.                                                           |
+
+<figure><img src="../../../.gitbook/assets/image (2509).png" alt=""><figcaption></figcaption></figure>
+
 #### Options at the top
 
 * **Schedule Type:** Select the type of schedules to display:
