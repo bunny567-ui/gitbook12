@@ -421,9 +421,7 @@ For Role and Custom assignments, the task details depend on the selected approva
 
 <figure><img src="../../../.gitbook/assets/image (2550).png" alt=""><figcaption></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2551).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../../../.gitbook/assets/image (2552).png" alt=""><figcaption></figcaption></figure>
+<div><figure><img src="../../../.gitbook/assets/image (2551).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/image (2553).png" alt=""><figcaption></figcaption></figure></div>
 
 #### Promoter Assignment
 
