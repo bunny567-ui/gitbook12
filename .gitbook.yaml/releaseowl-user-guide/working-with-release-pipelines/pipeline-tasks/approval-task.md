@@ -10,9 +10,7 @@ This guide explains the Approval Task in ReleaseOwl from start to finish: what i
 
 ### Approval Task
 
-An Approval Task pauses the release pipeline until the assigned approvers provide their approval. The pipeline proceeds to the next task only after the approval is completed.
-
-If a deployment requires approval, add the **Approval Task** before the **Deployment Task** in the pipeline.
+An Approval Task pauses the release pipeline until the assigned approvers provide their approval. The pipeline proceeds to the next task only after the approval is completed. If a deployment requires approval, add the **Approval Task** before the **Deployment Task** in the pipeline.
 
 #### **Approval Task Workflow**
 
