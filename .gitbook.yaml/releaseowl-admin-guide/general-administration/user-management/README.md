@@ -1,11 +1,23 @@
 # User Management
 
-The **User Management** functionality within the **Administration View** enables administrators to manage user access and permissions across the platform. In this guide, you will learn about the key features available in **User Management**, which help administrators control how users interact with the system and what actions they are allowed to perform.
+User Management is where an administrator decides who can use ReleaseOwl and what they can do. It is part of the Administration View.
 
-The User Management section includes the following key features:
+## Prerequisites
 
-**1. Manage Users**\
-The **Manage Users** functionality enables administrators to create, view, update, and manage user accounts within the system. Using this feature, administrators can control user access by assigning appropriate roles, environments, and project permissions.
+* You need the **Admin** user type.
 
-**2. Manage Roles**\
-The **Manage Roles** feature allows administrators to create, edit, and delete roles to manage user privileges within the platform. Roles define the actions and permissions that users can perform, helping ensure that users have access only to the functionalities required for their responsibilities
+## Open User Management
+
+1. In the left menu, select **Administration**.
+2. Under **User Management**, select **Manage Users** or **Manage Roles**.
+
+<figure><img src="../../../.gitbook/assets/User Management in the left menu.png" alt="User Management in the left menu"><figcaption><p>User Management in the left menu</p></figcaption></figure>
+
+## What you can do
+
+| Page             | What you can do                                                                                                                                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Manage Users** | Create, change, delete, lock and unlock users. Assign modules, projects, roles and deploy permission. Import users from an Excel file, and see how many licenses are used. |
+| **Manage Roles** | Create, change and delete roles. A role is a set of actions, such as creating a user story or running a release pipeline.                                                  |
+
+Create the roles first, and then assign them to the users.

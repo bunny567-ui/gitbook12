@@ -1,41 +1,65 @@
 # General Administration
 
-Once a client account is granted the special permissions to create administrator accounts, users with admin privileges can login to **ReleaseOwl** and use the admin account. It is through this account that the admin will assign roles and access to specific users of any given project.
+General Administration is where an administrator sets up ReleaseOwl for the whole organization: projects, users, roles, credentials, environments and settings. This page explains the two views in ReleaseOwl and how to open the Administration View.
 
-## User Views in ReleaseOwl
+## Prerequisites
 
-ReleaseOwl provides **two distinct views** for users based on their roles and access permissions.
+* You need a ReleaseOwl account.
+* To open the Administration View, your user type must be **Admin**.
 
-### **1. Project View**
+## The two views in ReleaseOwl
 
-**Access:** Available to all users.
+| View                    | Who can use it   | What it is for                                                                                               |
+| ----------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Project View**        | All users        | Work in one project: user stories, builds, releases and tasks. You see only the projects you have access to. |
+| **Administration View** | Admin users only | Manage the setup for all projects: projects, users, roles, credentials, environments and settings.           |
 
-**Purpose:** The Project View allows users to **manage, monitor, and perform activities related to specific projects** based on the permissions assigned to them. Users can access only the projects and functionalities for which they have been granted access.
+### Project View
 
-<figure><img src="../../.gitbook/assets/image (39).png" alt=""><figcaption></figcaption></figure>
+The Project View opens after you log in. The project you are working in is shown in the list at the top right. To work in another project, select it from this list. The left menu changes with the type of project.
 
-### **2. Administration View**
+<figure><img src="../../.gitbook/assets/The Project View.png" alt="The Project View"><figcaption><p>The Project View</p></figcaption></figure>
 
-**Access:** Restricted to **administrator users** created during the customer provisioning process.
+### Administration View
 
-**Purpose:** The Administration View enables administrators to manage **platform-level configurations**, including:
+The Administration View shows the setup for the whole account. It opens with the list of all projects.
 
-* Projects
-* Users
-* Credentials
-* Environments
-* System settings
+<figure><img src="../../.gitbook/assets/The Administration View.png" alt="The Administration View"><figcaption><p>The Administration View</p></figcaption></figure>
 
-This view provides centralized control for managing the ReleaseOwl platform.
+## Open the Administration View
 
-### Accessing the Administration View
+1. Log in to ReleaseOwl with an admin user.
+2. In the left menu, select **Administration** at the bottom.
 
-To access the **Administration View**, follow these steps:
+The list of projects opens.
 
-1. Log in to **ReleaseOwl** using an **administrator account**.
-2. Navigate to the **Home page**.
-3. Click the **Administration** menu link located at the **bottom-left corner** of the page.
+To go back to your project, select **Switch to Project View** at the bottom of the left menu.
 
-Once **Administration** is selected, a comprehensive list of all projects associated with the client account will be displayed. From this view, administrators can manage projects and perform administrative configurations across the platform.
+## What you can manage
 
-<figure><img src="../../.gitbook/assets/image (1864).png" alt=""><figcaption></figcaption></figure>
+The left menu of the Administration View has these options.
+
+| Menu                     | What you can do                                                                    |
+| ------------------------ | ---------------------------------------------------------------------------------- |
+| **Projects**             | Create projects, change their settings, archive them or delete them.               |
+| **User Management**      | Create users in **Manage Users** and define their permissions in **Manage Roles**. |
+| **Credential Manager**   | Store the credentials ReleaseOwl uses to connect to other systems.                 |
+| **Settings**             | Set up **Components** and the **Freeze Period**.                                   |
+| **Callouts**             | Manage callouts to other systems.                                                  |
+| **RO Agents**            | Manage the ReleaseOwl agents.                                                      |
+| **Environments**         | Register the SAP systems and tenants that your projects use.                       |
+| **Static Code Analysis** | Manage the code analysis setup.                                                    |
+| **CPI Rules**            | Manage the rules used to check SAP CPI artifacts.                                  |
+| **Reports**              | View the administration reports.                                                   |
+| **License Info**         | View your license details.                                                         |
+| **DevOps Agent**         | Open the DevOps Agent.                                                             |
+
+## View ReleaseOwl news
+
+The bell icon at the top right shows messages from ReleaseOwl, such as planned deployments and new release notes.
+
+1. Select the **bell** icon. The **News** panel opens.
+2. Read the message. It shows the version, the dates and the modules that are affected.
+3. To read more, select **Visit Link**.
+
+<figure><img src="../../.gitbook/assets/The News panel.png" alt="The News panel"><figcaption><p>The News panel</p></figcaption></figure>

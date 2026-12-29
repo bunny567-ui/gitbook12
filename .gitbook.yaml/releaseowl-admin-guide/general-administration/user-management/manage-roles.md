@@ -1,42 +1,66 @@
 # Manage Roles
 
-The Manage Roles feature in the **Administration View** allows administrators to create, edit, and delete roles to manage user privileges within the platform.
+A role is a set of actions that a user can do in a project, such as creating a user story or running a release pipeline. In Manage Roles, you create the roles and choose their actions. You then assign the roles to users in each project.
 
-## Create Role
+## Prerequisites
 
-To create a new role:
+* You need the **Admin** user type.
 
-1. Click on the **Create Role** button located at the top right corner of the screen.
-2. Fill in the required details, such as the **Role Name** and **Description**.
-3. Click **Save** to create the new role.
+## Open Manage Roles
 
-<figure><img src="../../../.gitbook/assets/image (1161).png" alt=""><figcaption></figcaption></figure>
+1. In the left menu, select **Administration**.
+2. Under **User Management**, select **Manage Roles**.
 
-4. Duplicate role names are not allowed. If the role name already exists, you will be prompted to enter a unique name.
+The list shows the name and description of each role. Use **Filter** to find a role.
 
-<figure><img src="../../../.gitbook/assets/image (1162).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/The list of roles.png" alt="The list of roles"><figcaption><p>The list of roles</p></figcaption></figure>
 
-5. The newly created role will appear in the list of available roles.
+## Create a role
 
-<figure><img src="../../../.gitbook/assets/image (1015).png" alt=""><figcaption></figcaption></figure>
+1. Select **Create Role**.
+2. Enter the **Role Name**. The **Role Description** is optional.
 
-## Assign Role Actions
+<figure><img src="../../../.gitbook/assets/The Create New Role form.png" alt="The Create New Role form"><figcaption><p>The Create New Role form</p></figcaption></figure>
 
-Role Actions define the permissions and access levels associated with a role. To assign the role actions to an existing role:
+3. Select **Save**. The new role appears in the list.
 
-1. Click the **Edit** icon next to the role name.
+Each role name must be unique. If the name is already used, a message is shown, and you have to enter another name.
 
-<figure><img src="../../../.gitbook/assets/image (1163).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/The role name is already used.png" alt="The role name is already used"><figcaption><p>The role name is already used</p></figcaption></figure>
 
+**Next:** choose the actions of the role. A new role has no actions.
 
+## Choose the role actions
 
-2. The **Role Actions** screen is displayed.
+1. Select the **pencil** icon next to the role. The **Role Actions** page opens.
+2. Tick the actions that the role should allow. Clear the ones it should not allow.
 
-<figure><img src="../../../.gitbook/assets/image (13) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Choose the actions of the role.png" alt="Choose the actions of the role"><figcaption><p>Choose the actions of the role</p></figcaption></figure>
 
-## Role Actions
+3. Select **Save** at the top right. A message confirms that the role is saved.
 
-The **Role Actions** screen allows administrators to define and manage permissions assigned to a role. Users assigned to a role inherit all permissions configured for that role, enabling controlled access to specific features and operations within the platform. Permissions are grouped into functional categories to simplify role management.
+<figure><img src="../../../.gitbook/assets/The role is saved.png" alt="The role is saved"><figcaption><p>The role is saved</p></figcaption></figure>
+
+You can also change the description here. The role name cannot be changed.
+
+To see who has the role, select the **Users** tab.
+
+## Delete a role
+
+1. Select the **Delete** icon next to the role.
+2. Check the role name in the message, and then select **Delete** to confirm.
+
+<figure><img src="../../../.gitbook/assets/Confirm the deletion (1).png" alt="Confirm the deletion"><figcaption><p>Confirm the deletion</p></figcaption></figure>
+
+**Note:** the role is also removed from all users who have it. Before you delete a role, check the **Users** tab.
+
+## Role actions explained
+
+The actions are grouped by area. The tables below explain each action.
+
+<figure><img src="../../../.gitbook/assets/More role actions further down the page.png" alt="More role actions further down the page"><figcaption><p>More role actions further down the page</p></figcaption></figure>
+
+<figure><img src="../../../.gitbook/assets/The last role actions on the page.png" alt="The last role actions on the page"><figcaption><p>The last role actions on the page</p></figcaption></figure>
 
 ### Change Management
 
@@ -52,8 +76,6 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Update User Story Status              | Lets the user change a story's status, for example from "In Progress" to "Done".            |
 | Promote User stories                  | Moves a user story and all its linked changes to the next stage, for example DEV → QA.      |
 | Change Release Pipeline of User Story | Lets the user switch which release pipeline a user story is deployed through.               |
-
-<figure><img src="../../../.gitbook/assets/image (14).png" alt=""><figcaption></figcaption></figure>
 
 ### Pipelines
 
@@ -72,8 +94,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Delete Release Pipeline         | Lets the user permanently remove a release pipeline.                                                                  |
 | Abort Release Pipeline          | Lets the user stop a deployment that is in progress.                                                                  |
 | Archive/Active Release Pipeline | Lets the user archive a release pipeline that isn't used, or make it active again.                                    |
-
-<figure><img src="../../../.gitbook/assets/image (15).png" alt=""><figcaption></figcaption></figure>
+| Force Continue On Schedule      | Lets the user deploy a user story straight away, without waiting for its scheduled deployment window.                 |
 
 ### Release Package
 
@@ -88,8 +109,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Unlock Release Package                     | Unfreezes a locked release package so it can be edited again.                                   |
 | Promote Release Package                    | Moves the whole release package to the next stage, for example QA → PROD.                       |
 | Change Release Pipeline of Release Package | Lets the user switch which release pipeline the package is deployed through.                    |
-
-<figure><img src="../../../.gitbook/assets/image (16).png" alt=""><figcaption></figcaption></figure>
+| Set Release Package Deployment Schedule    | Lets the user set when a release package is deployed.                                           |
 
 ### Transport Management
 
@@ -105,11 +125,9 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Manage Critical Objects       | Lets the user keep the list of sensitive objects that need extra checks before they are moved.              |
 | Retrofit Transports           | Copies changes from one track back into another, for example from the maintenance line to the project line. |
 | Remove Transport From Project | Takes a transport out of the project so it is no longer tracked there.                                      |
-| Promote Transports ✅          | Moves a transport to the next stage in its pipeline.                                                        |
+| Promote Transports            | Moves a transport to the next stage in its pipeline.                                                        |
 | Import via ToC                | Imports a Transport of Copies first, so the change can be tested before the real transport moves.           |
 | Manage External Transports    | Lets the user handle transports that were created outside ReleaseOwl.                                       |
-
-<figure><img src="../../../.gitbook/assets/image (17).png" alt=""><figcaption></figcaption></figure>
 
 ### gCTS Transport
 
@@ -124,8 +142,6 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Resolve gCTS merge conflicts    | Lets the user fix conflicts that come up during a gCTS merge.                      |
 | Resolve Transport Conflicts     | Lets the user fix clashes, for example when two transports change the same object. |
 
-<figure><img src="../../../.gitbook/assets/image (18).png" alt=""><figcaption></figcaption></figure>
-
 ### CPI Management
 
 **CPI Management** is where SAP Cloud Integration (CPI) packages and iFlows are tracked, configured, tested and deployed.
@@ -139,11 +155,9 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Download CPI Artifact                   | Lets the user download a CPI artifact as a zip file.                                                         |
 | Rollback CPI Deployment                 | Puts the previously deployed version of an artifact back in place.                                           |
 | Generate CPI Testcases                  | Creates test cases for iFlows automatically.                                                                 |
-| ImportSettings                          | Lets the user set how CPI artifacts are imported or deployed into the target tenant.                         |
+| Edit Import Settings                    | Lets the user set how CPI artifacts are imported or deployed into the target tenant.                         |
 | Update CPI Testcases                    | Lets the user change existing CPI test cases.                                                                |
 | Run CPI Testcases                       | Runs the CPI test cases to check the iFlows work correctly.                                                  |
-
-<figure><img src="../../../.gitbook/assets/image (19).png" alt=""><figcaption></figcaption></figure>
 
 ### API Management
 
@@ -156,9 +170,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Edit API Configuration                  | Lets the user change API settings, such as the target endpoint, for each environment.       |
 | Download API Artifact                   | Lets the user download an API artifact.                                                     |
 | Add/Remove Packages from Project        | Lets the user choose which API packages the project manages.                                |
-| ImportSettings                          | Lets the user set how API artifacts are imported into the target tenant.                    |
-
-<figure><img src="../../../.gitbook/assets/image (20).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings                    | Lets the user set how API artifacts are imported into the target tenant.                    |
 
 ### Integration Advisor
 
@@ -170,9 +182,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Sync Artifact from Environment                    | Pulls the latest MIGs and MAGs from the tenant.                                          |
 | Assign User Story to Integration Advisor Artifact | Links a MIG or MAG to a user story so it moves along with that story.                    |
 | Download Integration Advisor Artifact             | Lets the user download a MIG or MAG.                                                     |
-| ImportSettings                                    | Lets the user set how Integration Advisor artifacts are imported into the target tenant. |
-
-<figure><img src="../../../.gitbook/assets/image (21).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings                              | Lets the user set how Integration Advisor artifacts are imported into the target tenant. |
 
 ### B2B Scenarios
 
@@ -183,9 +193,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Add/Remove Artifacts from Project         | Lets the user choose which B2B artifacts the project manages.            |
 | Edit Partner Directory Data Configuration | Lets the user change Partner Directory values for each environment.      |
 | Download B2B Agreements                   | Lets the user download trading partner agreements.                       |
-| ImportSettings                            | Lets the user set how B2B artifacts are imported into the target tenant. |
-
-<figure><img src="../../../.gitbook/assets/image (22).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings                      | Lets the user set how B2B artifacts are imported into the target tenant. |
 
 ### SAP Analytics Cloud
 
@@ -197,9 +205,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Sync SAC Network Item from Sap Analytics Cloud | Pulls the latest Content Network items from SAC.                                                    |
 | Assign User Story to SAC Network Item          | Links a SAC item to a user story so it moves along with that story.                                 |
 | Edit SAC Package Configuration                 | Lets the user change a SAC package's settings for each target tenant.                               |
-| ImportSettings                                 | Lets the user set how SAC content is imported, for example whether existing content is overwritten. |
-
-<figure><img src="../../../.gitbook/assets/image (2339).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings                           | Lets the user set how SAC content is imported, for example whether existing content is overwritten. |
 
 ### SAP Datasphere
 
@@ -211,11 +217,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Sync Package from Environment    | Pulls the latest packages from the Datasphere tenant.                          |
 | Assign User Story to SDS Package | Links a Datasphere package to a user story so it moves along with that story.  |
 | Edit SDS Package Configuration   | Lets the user change a package's settings for each environment.                |
-| ImportSettings                   | Lets the user set how Datasphere packages are imported into the target tenant. |
-
-<figure><img src="../../../.gitbook/assets/image (2340).png" alt=""><figcaption></figcaption></figure>
-
-<figure><img src="../../../.gitbook/assets/image (2341).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings             | Lets the user set how Datasphere packages are imported into the target tenant. |
 
 ### SAP Public Cloud
 
@@ -226,9 +228,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Add/Remove Artifacts from Project | Lets the user choose which Public Cloud artifacts the project manages.            |
 | Sync Artifact from Environment    | Pulls the latest artifacts from the Public Cloud system.                          |
 | Assign User Story to PC Artifact  | Links a Public Cloud artifact to a user story so it moves along with that story.  |
-| ImportSettings                    | Lets the user set how Public Cloud artifacts are imported into the target system. |
-
-<figure><img src="../../../.gitbook/assets/image (2342).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings              | Lets the user set how Public Cloud artifacts are imported into the target system. |
 
 ### Central Business Configuration
 
@@ -238,9 +238,7 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | --------------------------------- | ------------------------------------------------------------------------ |
 | Sync Artifact from Environment    | Pulls the latest CBC configuration artifacts from the system.            |
 | Assign User Story to CBC Artifact | Links a CBC artifact to a user story so it moves along with that story.  |
-| ImportSettings                    | Lets the user set how CBC artifacts are imported into the target system. |
-
-<figure><img src="../../../.gitbook/assets/image (2343).png" alt=""><figcaption></figcaption></figure>
+| Edit Import Settings              | Lets the user set how CBC artifacts are imported into the target system. |
 
 ### RAP Application
 
@@ -252,8 +250,6 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Edit RAP Application   | Lets the user change a RAP application's settings.       |
 | Delete RAP Application | Lets the user remove a RAP application from the project. |
 
-<figure><img src="../../../.gitbook/assets/image (24).png" alt=""><figcaption></figcaption></figure>
-
 ### BTP Application
 
 **BTP Application** is where SAP BTP applications, such as CAP or MTA apps, are added to a project and set up for build and deployment.
@@ -263,8 +259,6 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Create BTP Application | Lets the user add a new BTP application to the project.                            |
 | Edit BTP Application   | Lets the user change a BTP application's repository, build or deployment settings. |
 | Delete BTP Application | Lets the user remove a BTP application from the project.                           |
-
-<figure><img src="../../../.gitbook/assets/image (23).png" alt=""><figcaption></figcaption></figure>
 
 ### Test Automation
 
@@ -277,4 +271,10 @@ The **Role Actions** screen allows administrators to define and manage permissio
 | Run Test Configuration    | Runs the automated tests.                                                     |
 | Delete Test Configuration | Lets the user permanently remove a test setup.                                |
 
-<figure><img src="../../../.gitbook/assets/image (2344).png" alt=""><figcaption></figcaption></figure>
+### Monitoring
+
+**Monitoring** is where scheduled deployments are followed and managed.
+
+| Role Action     | What it does                                |
+| --------------- | ------------------------------------------- |
+| Modify Schedule | Lets the user change a deployment schedule. |

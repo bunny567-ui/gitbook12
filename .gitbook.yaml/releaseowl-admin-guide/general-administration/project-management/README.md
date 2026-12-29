@@ -1,343 +1,303 @@
 # Project Management
 
-Project Management in **ReleaseOwl** simplifies the planning, execution, and deployment of SAP artifacts by providing centralized control over environments, user roles, and release pipelines.
+A project is the workspace where a team plans, builds and releases its SAP changes. This guide shows how to create a project, manage it, and set up its environments, users, integrations and roles.
 
-### Steps to Create a Project
+## Prerequisites
 
-1. Go to the **Administration** page.
-2. Under the **Projects** section, click on the **Create New Project** button located at the top right corner.
+* You need the **Admin** user type to create, archive or delete projects.
+* To change the settings of a project, you must be an Admin or a Project Admin of that project.
+* The environments, users and credentials you want to use must already be set up in the Administration View.
 
-<figure><img src="../../../.gitbook/assets/image (1866).png" alt=""><figcaption></figcaption></figure>
+## Open the project list
 
-3. A popup form titled **Create Project** will appear.
+1. In the left menu, select **Administration**.
+2. Select **Projects**.
 
-<figure><img src="../../../.gitbook/assets/image (1867).png" alt=""><figcaption></figcaption></figure>
+The list shows the name, description, type, creator and creation date of each project. Use **Filter** to find a project. The icons next to it sort the list, change the columns and refresh the list.
 
-4. Enter the following details:
+<figure><img src="../../../.gitbook/assets/The project list.png" alt="The project list"><figcaption><p>The project list</p></figcaption></figure>
 
-| **Field**          | **Description**                                                                                |
-| ------------------ | ---------------------------------------------------------------------------------------------- |
-| **Name**           | Provide a unique name for your project.                                                        |
-| **Description**    | Optionally, add a description for better clarity.                                              |
-| **Project Prefix** | Specify a prefix that aligns with your project standards. This will act as a short identifier. |
-| **Project Type**   | Select the appropriate project type from the dropdown menu. Options might include:             |
-|                    | - SAP BTP (MTAR)                                                                               |
-|                    | - SAP On-Premise                                                                               |
-|                    | - SAP Datasphere                                                                               |
-|                    | - Others (based on your environment configuration)                                             |
+## Create a project
 
-5. Once all fields are filled, click on the **Save** button to create the project.
-6. The newly created project will be listed in the **Projects** table.
+1. At the top right, select **Create New Project**.
+2. Fill in the fields.
 
-<figure><img src="../../../.gitbook/assets/image (1868).png" alt=""><figcaption></figcaption></figure>
+| Field              | Required | Description                                                                                      |
+| ------------------ | -------- | ------------------------------------------------------------------------------------------------ |
+| **Name**           | Yes      | A unique name for the project.                                                                   |
+| **Description**    | No       | A short text that explains what the project is for.                                              |
+| **Project Prefix** | Yes      | A short identifier for the project. ReleaseOwl fills it in from the name, and you can change it. |
+| **Project Type**   | Yes      | The type of SAP content the project manages. See the list below.                                 |
 
-## Project Management Options
 
-To the right of each project, click the **Actions menu** (three dots) to view the available project management options.
 
-<figure><img src="../../../.gitbook/assets/image (1871).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/The Create Project form.png" alt="The Create Project form"><figcaption><p>The Create Project form</p></figcaption></figure>
 
-### **Switch To Project**
+Select one of these project types:
 
-The **Switch To Project** option allows users to directly navigate from the Administration view to the selected project workspace. This helps users quickly access and manage project-specific activities without manually searching for the project.
+* Multiverse
+* SAP BTP (MTAR)
+* SAP HANA XSA (MTAR)
+* ABAP Cloud
+* SAP On-Premise
+* SAP CPI
+* SAP Analytics Cloud
+* SAP Datasphere
+* SAP S/4HANA Public Cloud
 
-<figure><img src="../../../.gitbook/assets/image (1873).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/The project types.png" alt="The project types"><figcaption><p>The project types</p></figcaption></figure>
 
-### **Archive**
+**Note:** check the name, prefix and type before you continue. They cannot be changed after the project is created.
 
-The **Archive** option allows users to archive projects that are no longer actively used. Archived projects are retained for reference and historical purposes while being removed from the active projects list.
+3. Select **Create**. A message confirms that the project has been created.
+4. Select **OK**. The new project appears in the list.
 
-To view archived projects:
+<figure><img src="../../../.gitbook/assets/The project has been created.png" alt="The project has been created"><figcaption><p>The project has been created</p></figcaption></figure>
 
-1. Open the **Show** dropdown at the top of the page.
-2. Select **Archived**.
+## Manage a project
 
-<figure><img src="../../../.gitbook/assets/image (1875).png" alt=""><figcaption></figcaption></figure>
+In the **Actions** column, select the three dots next to the project.
 
-To reactivate an archived project:
+<figure><img src="../../../.gitbook/assets/The Actions menu of a project.png" alt="The Actions menu of a project"><figcaption><p>The Actions menu of a project</p></figcaption></figure>
 
-1. In the **Archived** section, locate the project you want to reactivate.
-2. Click the **Actions menu** (three dots) next to the project.
-3. Select **Activate**.
+| Option                | What it does                                                           |
+| --------------------- | ---------------------------------------------------------------------- |
+| **Project Settings**  | Opens the settings of the project.                                     |
+| **Switch To Project** | Opens the project in the Project View, so you can start working in it. |
+| **Archive**           | Moves a project you no longer use out of the active list.              |
+| **Delete**            | Permanently removes the project.                                       |
 
-The project will be moved back to the **Active Projects** section.
+### Archive a project
 
-<figure><img src="../../../.gitbook/assets/image (1874).png" alt=""><figcaption></figcaption></figure>
+1. Select the three dots next to the project, and then select **Archive**.
+2. Select **Archive** to confirm.
 
-### **Delete**
+<figure><img src="../../../.gitbook/assets/Confirm the archive.png" alt="Confirm the archive"><figcaption><p>Confirm the archive</p></figcaption></figure>
 
-The **Delete** option allows users to permanently remove a project from the application. Once deleted, the project and its associated configurations are no longer available in the system.
+### View archived projects
 
-<figure><img src="../../../.gitbook/assets/image (1869).png" alt=""><figcaption></figcaption></figure>
+1. Select the three dots at the top right of the list, next to the refresh icon.
+2. Change **Active** to **Archived**.
 
-### **Project Settings**
+<figure><img src="../../../.gitbook/assets/Switch between active and archived projects.png" alt="Switch between active and archived projects"><figcaption><p>Switch between active and archived projects</p></figcaption></figure>
 
-The **Project Settings** option allows users to configure and manage project-specific settings. Users can update project configurations, manage ALM integrations, maintain environment details, and modify project-related parameters based on the project requirements.
+### Activate an archived project
 
-<figure><img src="../../../.gitbook/assets/image (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+1. Open the list of archived projects.
+2. Select the three dots next to the project, and then select **Active**.
 
-#### Project Settings Configuration
+<figure><img src="../../../.gitbook/assets/The Actions menu of an archived project.png" alt="The Actions menu of an archived project"><figcaption><p>The Actions menu of an archived project</p></figcaption></figure>
 
-1. Navigate to the required project.
-2.  Click on **Project Settings** to open the configuration page.  The **Project Settings** page contains multiple tabs that allow users to configure and manage different project-level settings, including:
+3. Select **Activate** to confirm. The project moves back to the active list.
 
-    * **General**
-    * **Environments**
-    * **Users**
-    * **ALM Integrations**
-    * **Roles**
+<figure><img src="../../../.gitbook/assets/Confirm the activation.png" alt="Confirm the activation"><figcaption><p>Confirm the activation</p></figcaption></figure>
 
-    Each tab provides specific configuration options related to project management and integrations.
+While a project is archived, you cannot open its settings or switch to it.
 
-<figure><img src="../../../.gitbook/assets/image (2319).png" alt=""><figcaption></figcaption></figure>
+### Delete a project
 
-#### **General Tab**
+1. Select the three dots next to the project, and then select **Delete**.
+2. Check the project name in the message, and then select **Delete** to confirm.
 
-The **General** tab contains the basic project configuration details and settings. Users can configure default release pipelines, validation settings, approval workflows, and project-specific integration settings based on the selected project type.
+<figure><img src="../../../.gitbook/assets/Confirm the deletion.png" alt="Confirm the deletion"><figcaption><p>Confirm the deletion</p></figcaption></figure>
 
-<table><thead><tr><th width="374">Field</th><th>Description</th></tr></thead><tbody><tr><td><strong>Name</strong></td><td>Displays the project name.</td></tr><tr><td><strong>Description</strong></td><td>Provides a brief description of the project.</td></tr><tr><td><strong>Project Prefix</strong></td><td>A short identifier used for the project.</td></tr><tr><td><strong>Project Type</strong></td><td>Displays the type of project that was selected during project creation. This field is auto-populated based on the configured project type.</td></tr><tr><td><strong>Release Pipeline(default)</strong> </td><td>Specifies the default release pipeline associated with the project. The selected pipeline is used as the default pipeline for release and deployment activities within the project.</td></tr></tbody></table>
+**Note:** a deleted project cannot be restored. If you may need it again, archive it instead.
 
-<figure><img src="../../../.gitbook/assets/image (2320).png" alt=""><figcaption></figcaption></figure>
+## Project Settings
 
-**Additional Settings**
+Select the three dots next to the project, and then select **Project Settings**. The settings are divided into tabs.
 
-These settings control validation and approval workflows:
+| Tab                  | What you set up                                                                 |
+| -------------------- | ------------------------------------------------------------------------------- |
+| **General**          | Description, default release pipeline, checks and components.                   |
+| **Environments**     | The systems the project works with.                                             |
+| **Users**            | Who can work in the project, and what they can do.                              |
+| **ALM Integrations** | The connection to tools such as Jira or ServiceNow.                             |
+| **Roles**            | The roles available in the project, and who has them.                           |
+| **CVEs**             | Known security vulnerabilities to check for. Shown for SAP BTP (MTAR) projects. |
 
-**1. Attachments Mandatory for User Story Promotion**
+## General
 
-* Enable this option to make attachments mandatory during user story promotion.
-* When enabled:
-  * Promotion of a user story without attachments is restricted.
-  * During Change Management, an error message is displayed if attachments are missing.
-  * Promotion is blocked until the required attachments are added.
+<figure><img src="../../../.gitbook/assets/The General tab.png" alt="The General tab"><figcaption><p>The General tab</p></figcaption></figure>
 
-**2. Do Not Approve Without Opening Task Details**
+| Field                          | Description                                                           |
+| ------------------------------ | --------------------------------------------------------------------- |
+| **Name**                       | The name of the project. It cannot be changed.                        |
+| **Description**                | A short text about the project.                                       |
+| **Project Prefix**             | The short identifier of the project. It cannot be changed.            |
+| **Project Type**               | The type selected when the project was created. It cannot be changed. |
+| **Release Pipeline (default)** | The release pipeline used by default in this project.                 |
 
-* Enable this option to require users to open and review task details before approving tasks or workflow actions.
-* This helps ensure proper validation before approval.
+### Additional Settings
 
-**3. Enable User Story Component Field as Required**
+| Setting                                                | What happens when it is on                                                                                     |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| **Attachments are mandatory for User Story Promotion** | A user story without an attachment cannot be promoted. An error message is shown until an attachment is added. |
+| **Do not Approve without opening Task Details**        | Approvers must open the task details before they can approve.                                                  |
+| **Enable User Story Component Field as Required**      | The component must be filled in when a user story is created or changed.                                       |
 
-* Enable this option to make the **Components** field mandatory while creating or updating a user story.
-* Components can be configured at the project level and help improve categorization and organization of user stories.
+### Project Components
 
-<figure><img src="../../../.gitbook/assets/image (2321).png" alt=""><figcaption></figcaption></figure>
+Components group user stories by area, for example FI or SD. Add the components that your project uses.
 
-**On-Premise Integration Settings**
+1. In **Project Components**, select **Add**.
+2. Tick the components. Use **Search** and **Go** to find a component.
+3. Select **OK**.
 
-When the project type is selected as an **On-Premise System**, the following additional configuration options are available. These settings apply to projects integrated with on-premise systems such as SAP environments.
+<figure><img src="../../../.gitbook/assets/Select the components of the project.png" alt="Select the components of the project"><figcaption><p>Select the components of the project</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (3) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+The list shows the components created in the Administration View, under **Settings**, **Components**.
 
-**Set Transport Description from User Story**
+### On-Premise Settings
 
-* Automatically populates the transport request description using linked user story details.&#x20;
-* This improves traceability and ensures consistent transport documentation.
+These settings are shown only for **SAP On-Premise** projects.
 
-**Enable Project Field as Required During Transport Creation**
+| Setting                                                        | What happens when it is on                                                |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| **Set Transport Description from User Story**                  | The description of the transport is filled in from the linked user story. |
+| **Enable Project Field as Required during Transport creation** | The project must be filled in when a transport is created.                |
+| **gCTS Transport via STMS Route**                              | gCTS transports are moved through the STMS route, like other transports.  |
+| **Require Owner During Transport Creation**                    | The owner must be filled in when a transport is created.                  |
 
-* Enable this option to make the **Project** field mandatory during transport creation.
-* This ensures accurate mapping of transports to projects and improves tracking, reporting, and auditability.
 
-<figure><img src="../../../.gitbook/assets/image (2322).png" alt=""><figcaption></figcaption></figure>
 
-**SAP CPI  Integration Settings**
+<figure><img src="../../../.gitbook/assets/The On-Premise settings.png" alt="The On-Premise settings"><figcaption><p>The On-Premise settings</p></figcaption></figure>
 
-When the project type is selected as **SAP CPI**, the following additional configuration options are available. These settings apply to projects integrated with SAP Cloud Platform Integration (CPI) systems.
+### CPI Settings
 
-<figure><img src="../../../.gitbook/assets/image (4) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+This setting is shown only for **SAP CPI** projects. In **CPI Governance Check**, select which checks are used for the CPI artifacts.
 
-**CPI Settings**
+| Option                    | What it checks                               |
+| ------------------------- | -------------------------------------------- |
+| **CPI Lint**              | Technical standards and best practices.      |
+| **CPI Design Guidelines** | The design guidelines for integration flows. |
+| **Both**                  | CPI Lint and CPI Design Guidelines.          |
 
-These settings are used to configure Cloud Integration (CPI) validations and compliance checks for integration artifacts.
 
-**CPI Validation Controls**
 
-Projects can enable the following validations:
+<figure><img src="../../../.gitbook/assets/The CPI Governance Check.png" alt="The CPI Governance Check"><figcaption><p>The CPI Governance Check</p></figcaption></figure>
 
-**Lint Validation**
+When you finish, select **Save** at the top right.
 
-* Validates integration artifacts against technical standards and best practices.
-* This validation helps identify coding inconsistencies, configuration issues, and potential deployment problems before deployment.
+## Environments
 
-**Design Compliance Validation**
+Add the systems that the project works with.
 
-* Validates CPI artifacts against defined design guidelines and compliance standards.
-* This validation uses reports configured at the project level to ensure integration artifacts comply with organizational standards and best practices.
+1. Select the **Environments** tab, and then select **Add**.
+2. Tick the environments you need. Use **Search** to find an environment.
+3. Select **Select**.
 
-<figure><img src="../../../.gitbook/assets/image (10) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Select the environments.png" alt="Select the environments"><figcaption><p>Select the environments</p></figcaption></figure>
 
-**Saving the Configuration**
+4. If the changes come from this environment, tick **Source**.
 
-* Click the **Save** button located at the top-right corner of the page to apply and save all changes.
+<figure><img src="../../../.gitbook/assets/The environments of a project.png" alt="The environments of a project"><figcaption><p>The environments of a project</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2323).png" alt=""><figcaption></figcaption></figure>
+To remove an environment from the project, select the **Delete** icon.
 
-#### Environments
+## Users
 
-The **Environments** tab allows users to add and manage environments associated with the project.
+The **Users** tab shows everyone who can work in the project.
 
-To add an environment, follow these steps:
+### Add users to the project
 
-1. Click the **+ Add** button located at the top-right corner of the Environments table.
-2. Select the required environments from the popup list.
-3. If the environment will serve as the source for deployments or synchronization, enable the **Source** checkbox.
-4. Click **Save** to add the environment.
+1. Select the **Users** tab, and then select **Add**.
+2. Tick the users. Use **Search** to find a user.
+3. Select **Select**.
 
-The newly added environment will appear in the Environments table with details such as the environment name, type, and host URL.
+<figure><img src="../../../.gitbook/assets/Select the users.png" alt="Select the users"><figcaption><p>Select the users</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (5) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1) (1).png" alt=""><figcaption></figcaption></figure>
+**Note:** a user can be added only if they have the module of the project. For example, a user needs the SAP CPI module for an SAP CPI project. Admin users have all modules. To check the modules, see the **Manage Users** page.
 
-#### Users
+### Choose what the user can do
 
-The **Users** tab displays all users associated with the project. Users can be added to the project, assigned roles, and granted specific permissions such as deploy access for selected environments.
+| Access                         | What the user can do                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Project Admin is ticked**    | Manage the project: change its settings, add or remove users, assign roles, set up ALM integrations, give deploy permission and approve project tasks. |
+| **Not ticked, with a role**    | Only the actions allowed by the role.                                                                                                                  |
+| **Not ticked, without a role** | View the project only: user stories, sprints, builds, tasks, deployments and reports.                                                                  |
 
-To add users to the project, follow these steps:
 
-1. Click the **+ Add** button located at the top-right corner of the Users section.
-2. Select the required user(s) from the popup list.
-3. Click the **Select** button to add the selected users to the project.
-4. The selected users will appear in the Users table.
 
-**Project Admin Access**
+<figure><img src="../../../.gitbook/assets/The users of a project.png" alt="The users of a project"><figcaption><p>The users of a project</p></figcaption></figure>
 
-When the **Project Admin** option is selected for a user, the user is granted project-level administrative privileges. Project Administrators can perform the following actions:
+**Note:** a user can always approve or reject a task that is assigned to them in a release pipeline.
 
-* Manage project configurations.
-* Add or remove users from the project.
-* Assign roles and permissions.
-* Configure ALM integrations.
-* Grant deployment permissions for environments.
-* Review and approve project tasks.
+### Assign roles and deploy permission
 
-**Non-Project Admin Access**
+1. Select the **lock** icon next to the user. The **Permissions** page opens.
+2. Under **Roles**, tick the roles the user needs. To see what a role allows, select the icon under **Role Actions**.
 
-When the **Project Admin** option is disabled and no roles are assigned, the user is granted **view-only access** to the project.
+<figure><img src="../../../.gitbook/assets/Assign roles to a user.png" alt="Assign roles to a user"><figcaption><p>Assign roles to a user</p></figcaption></figure>
 
-Users can view project information, including:
+3. Scroll down to **Environments**, and tick **Deploy** for each environment the user can deploy to.
 
-* User Stories
-* Sprints
-* Builds
-* Tasks
-* Deployment information
-* Reports and other project-related data
+<figure><img src="../../../.gitbook/assets/Give deploy permission.png" alt="Give deploy permission"><figcaption><p>Give deploy permission</p></figcaption></figure>
 
-{% hint style="info" %}
-**Note :** If tasks are assigned directly to the user within a **Release Pipeline**, the user can view those tasks and perform the assigned approval actions, such as **Approve** or **Reject**.
-{% endhint %}
+To remove a user from the project, select the **Delete** icon next to the user.
 
-**Role-Based Access**
+## ALM Integrations
 
-If the **Project Admin** option is not selected, the user receives access based on the permissions defined by the assigned role.
+Connect the project to the tool where your team manages its work.
 
-Depending on the configured role, users may be granted permissions such as:
+1. Select the **ALM Integrations** tab, and then select **Add**.
+2. Fill in the fields.
 
-* Read-only access to project resources.
-* Other project-specific actions defined by the role configuration.
+| Field                                 | Required | Description                                                                                                                                  |
+| ------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Name**                              | Yes      | A name for the integration.                                                                                                                  |
+| **Description**                       | No       | A short text about the integration.                                                                                                          |
+| **External System**                   | Yes      | The tool you want to connect: Jira, 4Me, ServiceNow, Freshservice, Azure DevOps, Zoho Service Desk, SAP Cloud ALM or ReleaseOwl Integration. |
+| **Credential**                        | Yes      | The credential for this tool. Create it first in **Credential Manager**.                                                                     |
+| **Host URL**                          | Yes      | The address of the tool. You cannot type in this field.                                                                                      |
+| **Disable writing of comments/notes** | No       | Tick this if ReleaseOwl should not write comments or notes in the external tool.                                                             |
 
-Role-based access ensures that users can perform only the actions required for their responsibilities within the project
 
 
+<figure><img src="../../../.gitbook/assets/Create an ALM integration.png" alt="Create an ALM integration"><figcaption><p>Create an ALM integration</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (1170).png" alt=""><figcaption></figcaption></figure>
+3. Select **Save**.
 
-5. Click the **Edit (Lock)** icon next to the user for whom you want to manage roles and permissions.
+## Roles
 
-<figure><img src="../../../.gitbook/assets/image (1172).png" alt=""><figcaption></figcaption></figure>
+The **Roles** tab shows the roles you can use in the project. Here you can only view them. To create or change a role, see the **Manage Roles** page.
 
-6. This opens the **Permissions** page for the selected user, where roles and environment-specific permissions can be configured.
+1. Select the **Roles** tab.
 
-<figure><img src="../../../.gitbook/assets/image (1171).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/The roles of a project.png" alt="The roles of a project"><figcaption><p>The roles of a project</p></figcaption></figure>
 
-**Grant Deploy Permissions**
+2. Select the **person** icon next to a role. The **Role Actions** tab shows what the role allows.
 
-1. Scroll down to the Environments section.
-2. Check the Deploy checkbox for the relevant environment(s) to enable deploy access.
+<figure><img src="../../../.gitbook/assets/The actions of a role.png" alt="The actions of a role"><figcaption><p>The actions of a role</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (1176).png" alt=""><figcaption></figcaption></figure>
+3. Select the **Users** tab to see who has this role in the project.
 
-#### ALM Integration
+<figure><img src="../../../.gitbook/assets/The users of a role.png" alt="The users of a role"><figcaption><p>The users of a role</p></figcaption></figure>
 
-The **ALM Integrations** tab is used to configure and manage integrations with Application Lifecycle Management (ALM) tools. Users can add and maintain integration details required for project-level ALM connectivity and synchronization.  To add **ALM Integration** to the project, follow these steps:
+## CVEs
 
-1. Click the **+ Add** button located in the top-right corner of the ALM Integrations section.
-2. &#x20;Fill in the required details:
+A CVE is a publicly known security vulnerability. The **CVEs** tab keeps a list of the CVEs you want to check for. When the **Check SAP CVEs** scan is turned on in a build pipeline, ReleaseOwl checks each MTAR build against this list. A build that matches a CVE in the list fails.
 
-| Field Name                                   | Description                                                                         |
-| -------------------------------------------- | ----------------------------------------------------------------------------------- |
-| **Name**                                     | Provide a unique integration name for Jira.                                         |
-| **Description**                              | Add a description for the integration.                                              |
-| **External System**                          | Select the external system from the dropdown.                                       |
-| **Credential**                               | Select the pre-configured credential from the dropdown.                             |
-| **Host URL**                                 | Select the **Host URL** based on the external system that you want to connect with. |
-| <p><br><strong>Disable Comments</strong></p> | You can turn off comments within **ALM** Integration.                               |
+The CVEs must be for **Java** or **Node.js** libraries. Each project has its own list.
 
-<figure><img src="../../../.gitbook/assets/image (1711).png" alt=""><figcaption></figcaption></figure>
+1. Select the **CVEs** tab.
 
-#### Roles
+<figure><img src="../../../.gitbook/assets/The CVEs tab.png" alt="The CVEs tab"><figcaption><p>The CVEs tab</p></figcaption></figure>
 
-The **Roles** tab displays all roles configured for the project. Users can view role details, manage role assignments, and configure role-based actions and permissions for project users.
+2. Select **Add**, and fill in the fields. All fields are required.
 
-To view and manage roles, follow these steps:
 
-1. Navigate to the **Roles** tab in the **Project Settings** page.
-2. This section displays all roles configured for the project.
 
-<figure><img src="../../../.gitbook/assets/image (1179).png" alt=""><figcaption></figcaption></figure>
+| Field            | Description                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| **CVE ID**       | The public ID of the vulnerability, for example CVE-2023-12345.                                                                             |
+| **Library Name** | The affected library. For Java, use groupId:artifactId, for example org.apache.logging.log4j:log4j-core. For Node.js, use the package name. |
+| **Version**      | The affected version or range, for example 2.14.1 or >=2.0 && <2.15.0.                                                                      |
 
-3. Click the **Person** icon corresponding to a role to open the **Role Actions** page.
 
-<figure><img src="../../../.gitbook/assets/image (1181).png" alt=""><figcaption></figcaption></figure>
 
-4. The **Role Actions** page displays the role name, description and the role actions assigned to the selected role within the project.
+<figure><img src="../../../.gitbook/assets/Add a CVE.png" alt="Add a CVE"><figcaption><p>Add a CVE</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (1876).png" alt=""><figcaption></figcaption></figure>
+3. Select **Save**.
 
-5. In the **Role Actions** page, navigate to the **Users** tab.
-6. This section displays all users currently assigned to the selected role.
-
-<figure><img src="../../../.gitbook/assets/image (1180).png" alt=""><figcaption></figcaption></figure>
-
-{% hint style="info" %}
-**Note:** The role and the role actions of the selected user under the Users tab in **Project Settings** match with the ones specified by the admin user while creating this specific user.
-{% endhint %}
-
-#### CVE
-
-The **CVEs** tab lets you keep a list of known security vulnerabilities (CVEs) for a project. When a Build Pipeline has the **Check SAP CVEs** scan turned on, ReleaseOwl checks each MTAR build against this list. A build that matches any listed CVE fails validation. Each project has its own CVE list.
-
-**Before you begin**
-
-* You need access to the project's settings.
-* Your CVEs must be for **Java** or **Node.js** libraries. Other languages are not supported.
-
-**View the CVE list**
-
-1. Click the **CVEs** tab.
-
-<figure><img src="../../../.gitbook/assets/image (2324).png" alt=""><figcaption></figcaption></figure>
-
-The list shows the following columns:
-
-| Column       | Description                                                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------------------- |
-| CVE ID       | The public vulnerability ID, for example `CVE-2023-12345`.                                                     |
-| Library Name | The affected library. Java libraries appear as `groupId:artifactId`. Node.js libraries appear by package name. |
-| Version      | The affected version or version range, for example `>=1.0 && <2.3`.                                            |
-| Edit         | Change the entry.                                                                                              |
-| Delete       | Remove the entry.                                                                                              |
-
-2. Click **+ Add**. The **CVE** dialog opens.
-
-<figure><img src="../../../.gitbook/assets/image (2325).png" alt=""><figcaption></figcaption></figure>
-
-3. Fill in the three required fields:&#x20;
-
-| Field         | Description                                                                                                                                   |
-| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| CVE ID        | The public vulnerability ID, for example `CVE-2023-12345`.                                                                                    |
-| Library Name  | The affected library. Use `groupId:artifactId` for Java, for example `org.apache.logging.log4j:log4j-core`. Use the package name for Node.js. |
-| Version       | The affected version, or a range, for example `2.14.1` or `>=2.0 && <2.15.0`.                                                                 |
-
-4. Click **Save**.&#x20;
+To change or remove a CVE, use the **Edit** and **Delete** icons in the list.
