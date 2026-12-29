@@ -1,428 +1,300 @@
 # Approval Task
 
-This guide explains the Approval Task in ReleaseOwl from start to finish: what it is, how to add it to a release pipeline, how to choose the approvers and the approval rule, how to approve a task, and how to follow the approvals.
+This guide takes you through the approval process in ReleaseOwl from start to finish. You create a pipeline, add an Approval Task, choose who approves and how many approvals are needed, promote a user story, approve the task, and follow the progress.
 
-### **Prerequisites**
+## Prerequisites
 
-* You must have permission to create or edit release pipelines in the project.
+* You need permission to create or edit release pipelines in the project.
 * The approvers must be added as users of the project.
-* For **Role** and **Custom** assignments, ensure that each role has a sufficient number of users assigned. To verify, open **Project Settings**, select **Roles**, open the required role, and select the **Users** tab.
+* If you assign the task to roles, each role must have enough users. To check, open Project Settings, select **Roles**, open the role, and select the **Users** tab.
 
-### Approval Task
+## What is an Approval Task?
 
-An Approval Task pauses the release pipeline until the assigned approvers provide their approval. The pipeline proceeds to the next task only after the approval is completed. If a deployment requires approval, add the **Approval Task** before the **Deployment Task** in the pipeline.
+An Approval Task pauses the release pipeline until the assigned approvers sign off. The pipeline does not move to the next task until the approval is completed. If a deployment needs approval first, add the Approval Task **before** the Deployment Task.
 
-#### **Approval Task Workflow**
+## The approval flow
 
-1. When a user story is promoted, the release pipeline proceeds to the **Approval Task**.
-2. The task is sent to the assigned approvers and appears in their **My Tasks** page.
-3. Each approver reviews the task and selects **Approve** or **Reject**.
-4. ReleaseOwl evaluates the approval rule. If additional approvals are required, the task remains in the waiting state.
-5. Once the approval rule is satisfied, the pipeline proceeds to the next task, usually the **Deployment Task**. If the task is rejected, the pipeline does not proceed.
+<figure><img src="../../../.gitbook/assets/The approval flow from start to finish (2).png" alt="The approval flow from start to finish"><figcaption><p>The approval flow from start to finish</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2510).png" alt=""><figcaption></figcaption></figure>
+## Step 1: Create the pipeline
 
-### Create a pipeline and add an Approval Task
-
-1. In the left menu, under **Release**, select **Release Pipelines**.
+1. In the left menu, under Release, select **Release Pipelines**.
 2. Select **New Release Pipeline**.
-3. Choose one of the following options:
-   * **Create New Release Pipeline:** Create the pipeline stages and tasks manually.
-   * **Import Release Pipeline:** Import a pipeline from a JSON file. Select **Browse**, choose the JSON file, and verify the pipeline name.
-4. Select **Create** to create the release pipeline.
+3. Choose one of these options:
+   * **Create New Release Pipeline:** build the stages and tasks yourself.
+   * **Import Release Pipeline:** use a pipeline saved as a JSON file. Select **Browse**, choose the file, and check the pipeline name.
+4. Select **Create**.
 
-<figure><img src="../../../.gitbook/assets/image (2511).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Create a new pipeline, or import one from a JSON file (1).png" alt="Create a new pipeline, or import one from a JSON file"><figcaption><p>Create a new pipeline, or import one from a JSON file</p></figcaption></figure>
 
-##### **Add the Approval Task**
+**Next:** the pipeline opens, and you can add the Approval Task.
 
-1. Under **Add Stages**, select the required stage.
-2. Under **Tasks**, select **Add**, then choose **Approval Task**. If you are using an imported pipeline, select the existing Approval Task. The task details open on the right.
+## Step 2: Add the Approval Task
 
-##### **Approval Task Fields**
+1. Under **Add Stages**, select the stage.
+2. Under Tasks, select **Add** and choose the Approval Task. In an imported pipeline, select the task that is already there. The task details open on the right.
+3. Fill in the fields.
 
-Configure the following fields in the **Approval Task** details panel.
+| Field                               | Type                            | Description                                                                                                                |
+| ----------------------------------- | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Name**                            | Text                            | Task name. Only letters, numbers, underscores (\_) and periods (.) are permitted.                                          |
+| **Description**                     | Text                            | Message conveyed to the task performer.                                                                                    |
+| **Assign To**                       | User / Role / Custom / Promoter | Who can approve the task. See Step 3.                                                                                      |
+| **Approval Rule**                   | Dropdown                        | How many approvals are needed. Not shown for Promoter. See Step 4.                                                         |
+| **Number of users to approve**      | Number                          | The minimum number of approvals. Shown only for the rules with a number.                                                   |
+| **Promoter cannot be the approver** | Checkbox                        | The user who promoted the change cannot approve or reject this task. Not shown for Promoter.                               |
+| **Disable email notification**      | Checkbox                        | Approvers do not receive the approval email link. They are notified only of the final status and have to look in My Tasks. |
+| **Approval message required**       | Checkbox                        | A comment is mandatory for every Approve or Reject. This keeps a record of why each decision was made.                     |
+| **Message**                         | Rich text                       | Instruction shown to the task approver.                                                                                    |
 
-| Field                               | Type                            | Description                                                                                                                                                                                                                                                 |
-| ----------------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Name**                            | Text                            | Enter a task name. Only letters, numbers, underscores (\_) and periods (.) are allowed.                                                                                                                                                                     |
-| **Description**                     | Text                            | Enter a message to be displayed to the task performer.                                                                                                                                                                                                      |
-| **Assign To**                       | User / Role / Custom / Promoter | Specify who can approve the task. See Section 3.1.                                                                                                                                                                                                          |
-| **Approval Rule**                   | Dropdown                        | Specify the approval condition that must be satisfied before the pipeline can proceed. The available rules depend on the selected **Assign To** option. This field is not available when Promoter is selected. For more details, see the explanation below. |
-| **Number of users to approve**      | Number                          | Enter the minimum number of approvals required. This field appears only for rules that require a specific number.                                                                                                                                           |
-| **Promoter cannot be the approver** | Checkbox                        | Prevents the user who promoted the change from approving or rejecting the task. This field is not shown for Promoter.                                                                                                                                       |
-| **Disable email notification**      | Checkbox                        | Prevents approvers from receiving the approval email link. They receive only the final status notification and must access the task through **My Tasks**.                                                                                                   |
-| **Approval message required**       | Checkbox                        | Requires approvers to enter a comment when selecting **Approve** or **Reject**, maintaining a record of the reason for their decision.                                                                                                                      |
-| **Message**                         | Rich text                       | Enter instructions to be displayed to the task approvers.                                                                                                                                                                                                   |
+**Next:** decide who can approve the task.
 
-<figure><img src="../../../.gitbook/assets/image (2512).png" alt=""><figcaption></figcaption></figure>
+## Step 3: Choose who approves
 
-### **Assignment Types and Approval Rules**
+In **Assign To**, select one of the four assignment types.
 
-#### **1.1 Assignment Types**
+| Assign To | Who approves                                                      | When to use it                                                                                                          |
+| --------- | ----------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| User      | The users you select by name.                                     | You know exactly who has to approve.                                                                                    |
+| Role      | The users who have the selected roles.                            | The approval belongs to a function, such as Release Manager, and not to one person.                                     |
+| Custom    | The users in the roles linked to the component of the user story. | Different components need different approvers.                                                                          |
+| Promoter  | The user who promoted the change.                                 | The promoter should check and confirm before the pipeline continues. This is a self-check, not an independent approval. |
 
-In **Assign To**, select who can approve the task.
+Then select the approvers:
 
-| Assign To    | Who approves                                                  | When to use it                                                                                                                         |
-| ------------ | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| **User**     | Users selected by name.                                       | When you know exactly who must approve the task.                                                                                       |
-| **Role**     | Users assigned to the selected roles.                         | When approval is assigned to a function, such as Release Manager, rather than a specific person.                                       |
-| **Custom**   | Users assigned to roles linked to the user story's component. | When different components require different approvers.                                                                                 |
-| **Promoter** | The user who promoted the change.                             | When the promoter must review and confirm the change before the pipeline continues. This is a self-check, not an independent approval. |
+* **User:** open the user selection, tick every person who should be able to approve, and select **Select**. After an import, check the users, because you may need to select them again.
+* **Role:** select one or more roles.
+* **Custom:** select the plus icon. In **Custom Role Map**, select the component and its roles, and then select **Add**. Repeat this for each component.
 
-<figure><img src="../../../.gitbook/assets/image (2514).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Linking a component to its roles (2).png" alt="Linking a component to its roles"><figcaption><p>Linking a component to its roles</p></figcaption></figure>
 
-#### **1.2 Approval Rules**
+To use the same components and roles in another pipeline, select **Export Roles** here and **Import Roles** in the other pipeline.
 
-The **Approval Rule** determines how many approvals are required to complete the Approval Task.
+* **Promoter:** nothing more to select. There is no approval rule, so continue with Step 5.
 
-**To configure an approval rule:**
+<figure><img src="../../../.gitbook/assets/A task assigned to the promoter (2).png" alt="A task assigned to the promoter"><figcaption><p>A task assigned to the promoter</p></figcaption></figure>
 
-1. Open the Approval Task and select an assignment type in **Assign To**.
-2. In **Approval Rule**, select the required rule. The available options depend on the selected assignment type.
-3. If the selected rule requires a specific number of approvals, enter the value in **Number of users to approve**.
+**Next:** for User, Role and Custom, choose the approval rule.
 
-The following table describes the available approval rules:
+## Step 4: Choose the approval rule
 
-| Assign To          | Approval Rule                             | The task is completed when                             |
-| ------------------ | ----------------------------------------- | ------------------------------------------------------ |
-| **User**           | At least one user should approve          | Any one assigned user approves.                        |
-| **User**           | All users must approve                    | Every assigned user approves.                          |
-| **User**           | Number of users must approve              | The specified number of assigned users approves.       |
-| **Role or Custom** | At least one user should approve          | Any one user from any of the assigned roles approves.  |
-| **Role or Custom** | One user from each role must approve      | At least one user from every assigned role approves.   |
-| **Role or Custom** | Number of users to approve from each role | The specified number of users from each role approves. |
-| **Promoter**       | No approval rule                          | The promoter approves the task.                        |
+In **Approval Rule**, select how many approvals the task needs. The list shows only the rules for the assignment type you chose.
 
-<figure><img src="../../../.gitbook/assets/image (2515).png" alt=""><figcaption></figcaption></figure>
+| Approval rule                             | Available for      | The task is completed when                 |
+| ----------------------------------------- | ------------------ | ------------------------------------------ |
+| At least one user should approve          | User, Role, Custom | Any one approver approves.                 |
+| All users must approve                    | User               | Every assigned user approves.              |
+| Number of users must approve              | User               | The number of users you set have approved. |
+| One user from each role must approve      | Role, Custom       | Every role has at least one approval.      |
+| Number of users to approve from each role | Role, Custom       | Every role reaches the number you set.     |
 
-### **2. User Assignment: Approval Rules**
+<br>
 
-Use the **User** assignment type when you want to select specific users as approvers.
+<figure><img src="../../../.gitbook/assets/The rules for User (2).png" alt="The rules for User"><figcaption><p>The rules for User</p></figcaption></figure>
 
-**To configure User assignment:**
+<figure><img src="../../../.gitbook/assets/The rules for Role (2).png" alt="The rules for Role"><figcaption><p>The rules for Role</p></figcaption></figure>
 
-1. In **Assign To**, select **User**.
-2. Open the user selection list and select the checkboxes next to the users who should approve the task.
-3. Verify that all required users are selected, then select **Select**.
-4. In **Approval Rule**, choose one of the three available rules.
+<figure><img src="../../../.gitbook/assets/The rules for Custom, which are the same as for Role (2).png" alt="The rules for Custom, which are the same as for Role"><figcaption><p>The rules for Custom, which are the same as for Role</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2516).png" alt=""><figcaption></figcaption></figure>
+### 4.1 At least one user should approve
 
-#### **2.1 At Least One User Should Approve**
+The first approval completes the task. The other approvers do not need to do anything.
 
-* You can assign multiple users, and any one of them can approve the task.
-* The first approval completes the task. The remaining users do not need to approve.
+**Example:** Four users are assigned. Any one of them approves, and the pipeline continues.
 
-**Example:** Four users are assigned to the task. When any one of them approves, the task is completed, and the pipeline proceeds to the next task.
+<figure><img src="../../../.gitbook/assets/At least one user should approve (2).png" alt="At least one user should approve"><figcaption><p>At least one user should approve</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2517).png" alt=""><figcaption></figcaption></figure>
+### 4.2 All users must approve
 
-#### **2.2 All Users Must Approve**
+The task waits until every assigned user has approved.
 
-* Every assigned user must approve the task.
-* The task remains pending until all assigned users have approved.
-* The pipeline proceeds only after the last required approval is received.
+**Example:** Four users are assigned, so all four must approve. If one has not approved, the pipeline does not continue.
 
-**Example:** Four users are assigned to the task. All four must approve it. If even one user has not approved, the pipeline does not proceed.
+<figure><img src="../../../.gitbook/assets/All users must approve (2).png" alt="All users must approve"><figcaption><p>All users must approve</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2518).png" alt=""><figcaption></figcaption></figure>
+### 4.3 Number of users must approve
 
-#### **2.3 Number of Users Must Approve**
+Enter the minimum number of approvals in **Number of users to approve**. It must be at least 1 and not more than the number of users you selected.
 
-* Enter the minimum number of approvals required in **Number of users to approve**.
-* The number must be at least 1 and cannot exceed the total number of selected users.
-* Once the required number of approvals is reached, the task is completed. The remaining users do not need to approve.
+**Example:** Four users are assigned and the number is 2. Any two of them approve, and the pipeline continues.
 
-**Example:** Four users are assigned, and the required number of approvals is set to 2. Any two users can approve the task for the pipeline to proceed.
+<figure><img src="../../../.gitbook/assets/Number of users must approve, with the number set to 2 (2).png" alt="Number of users must approve, with the number set to 2"><figcaption><p>Number of users must approve, with the number set to 2</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2519).png" alt=""><figcaption></figcaption></figure>
+### 4.4 One user from each role must approve
 
-### **3. Role Assignment: Approval Rules**
+Every role needs at least one approval. For Custom, these are the roles linked to the component.
 
-Use the **Role** assignment type when users with specific roles can approve the task.
+**Example:** Four roles are assigned. At least one user from each of the four roles must approve.
 
-**To configure Role assignment:**
+<figure><img src="../../../.gitbook/assets/One user from each role must approve (2).png" alt="One user from each role must approve"><figcaption><p>One user from each role must approve</p></figcaption></figure>
 
-1. In **Assign To**, select **Role**.
-2. Select one or more roles.
-3. In **Approval Rule**, choose one of the following rules.
+### 4.5 Number of users to approve from each role
 
-<figure><img src="../../../.gitbook/assets/image (2521).png" alt=""><figcaption></figcaption></figure>
+Every role must reach the number on its own. Extra approvals from one role do not count for another.
 
-#### **3.1 At Least One User Should Approve**
+**Example:** Four roles are assigned and the number is 2. Two users from each role must approve, so at least eight approvals are needed.
 
-* This rule works in the same way as before.
-* Any one user from any of the assigned roles can approve the task.
-* The first approval completes the task. Users from the remaining roles do not need to approve.
+<figure><img src="../../../.gitbook/assets/Number of users to approve from each role (2).png" alt="Number of users to approve from each role"><figcaption><p>Number of users to approve from each role</p></figcaption></figure>
 
-**Example:** Four roles are assigned to the task. When any one user from any of these roles approves, the task is completed, and the pipeline proceeds.
+**Next:** save the pipeline.
 
-<figure><img src="../../../.gitbook/assets/image (2522).png" alt=""><figcaption></figcaption></figure>
+## Step 5: Save the pipeline
 
-#### **3.2 One User from Each Role Must Approve**
+1. Go to **Advanced settings** and fill in the optional settings if you need them.
+2. Select **Save**. A success message appears.
 
-* At least one user from every assigned role must approve the task.
-* The task remains pending until every role has received at least one approval.
-* The pipeline proceeds only after all assigned roles have an approval.
+<figure><img src="../../../.gitbook/assets/The pipeline is saved (2).png" alt="The pipeline is saved"><figcaption><p>The pipeline is saved</p></figcaption></figure>
 
-**Example:** Four roles are assigned to the task. At least one user from each of the four roles must approve it before the pipeline proceeds.
+**Next:** use the pipeline for a user story.
 
-<figure><img src="../../../.gitbook/assets/image (2523).png" alt=""><figcaption></figcaption></figure>
+## Step 6: Promote a user story
 
-#### **3.3 Number of Users to Approve from Each Role**
+1. In the left menu, under Change Management, select **User Stories**.
+2. Open the user story. To add a new one, select **Create New User Story**, enter the summary, select **Create**, and then open it.
+3. In **Release Pipeline**, select your pipeline.
+4. If the pipeline has Custom approvals, select the **Component**.
+5. If the user story has nothing to deploy, tick **No Artifacts**.
+6. Select **Save**, and then select **Promote**.
 
-* Enter the minimum number of approvals required from each role.
-* Each role must independently meet the specified approval count. Additional approvals from one role do not count toward another role.
-* The task is completed only when every assigned role reaches the required number of approvals.
+<figure><img src="../../../.gitbook/assets/The user story, with Save and Promote at the top right (1).png" alt="The user story, with Save and Promote at the top right"><figcaption><p>The user story, with Save and Promote at the top right</p></figcaption></figure>
 
-**Example:** Four roles are assigned, and the required number of approvals is set to 2. At least two users from each role must approve the task, resulting in a minimum of eight approvals.
+The pipeline starts. In the User Stories list, **Pipeline Stage** shows the current stage and **Pipeline Status** shows the task that is waiting.
 
-<figure><img src="../../../.gitbook/assets/image (2524).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/The user story is waiting for an approval (1).png" alt="The user story is waiting for an approval"><figcaption><p>The user story is waiting for an approval</p></figcaption></figure>
 
-### **4. Custom Assignment: Approval Rules**
+**Next:** the approvers receive the task.
 
-Use the **Custom** assignment type when approvers depend on the components associated with the user story. You can map each component to specific roles, and ReleaseOwl identifies the users assigned to those roles.
+## Step 7: Approve or reject the task
 
-**To configure Custom assignment:**
+### 7.1 Make your decision
 
-1. In **Assign To**, select **Custom**.
-2. Select the plus icon. In **Custom Role Map**, select a component and its associated roles, then select **Add**.
-3. Repeat the process for each component you want to include.
-4. In **Approval Rule**, choose one of the three available rules. These rules work in the same way as the Role assignment rules.
+1. Sign in as an approver. In the left menu, select **My Tasks**.
+2. Select **Approve** or **Reject** in the Action column, or open the task to see its details first.
 
-<figure><img src="../../../.gitbook/assets/image (2525).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/An approval task in My Tasks (2).png" alt="An approval task in My Tasks"><figcaption><p>An approval task in My Tasks</p></figcaption></figure>
 
-**Reuse roles in other pipelines:** You can configure the component-to-role mappings once and reuse them in other pipelines. Select **Export Roles** to save the mappings. In another pipeline, select **Import Roles** to load them. This helps maintain consistent approval assignments across pipelines.
+3. In the task, check the user story, and then select **Approve** or **Reject**. If a message is required, enter your comment.
 
-#### **4.1 At Least One User Should Approve**
+<figure><img src="../../../.gitbook/assets/An approval task waiting for a decision (2).png" alt="An approval task waiting for a decision"><figcaption><p>An approval task waiting for a decision</p></figcaption></figure>
 
-* Any one user from any role mapped to the component can approve the task.
-* The first approval completes the task.
+* **Reject:** the pipeline does not continue.
+* **Approve:** your approval is counted, and ReleaseOwl checks the approval rule.
 
-<figure><img src="../../../.gitbook/assets/image (2526).png" alt=""><figcaption></figcaption></figure>
+### 7.2 If the rule is met
 
-#### **4.2 One User from Each Role Must Approve**
+The task is completed, and the pipeline continues with the next task. With "At least one user should approve", this happens after the first approval. The task shows who approved it in **Completed By**.
 
-* At least one user from every role mapped to the component must approve the task.
-* The task is completed only after every assigned role has at least one approval.
+<figure><img src="../../../.gitbook/assets/A completed task, showing who approved it and when (2).png" alt="A completed task, showing who approved it and when"><figcaption><p>A completed task, showing who approved it and when</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2527).png" alt=""><figcaption></figcaption></figure>
+### 7.3 If more approvals are needed
 
-#### **4.3 Number of Users to Approve from Each Role**
+1. **Waiting for another approval** is shown to you in My Tasks.
 
-* Enter the minimum number of approvals required from each role mapped to the component.
-* Every role must independently reach the specified number of approvals.
+<figure><img src="../../../.gitbook/assets/Waiting for another approval, in My Tasks (2).png" alt="Waiting for another approval, in My Tasks"><figcaption><p>Waiting for another approval, in My Tasks</p></figcaption></figure>
 
-**Example:** A component has four mapped roles, and the required number of approvals is set to 2. At least two users from each of the four roles must approve the task.
+2. Select it to see who has approved and who is pending. The same details are shown when you open the task.
 
-<figure><img src="../../../.gitbook/assets/image (2528).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/All users must approve the task after the first of four approvals (2).png" alt="All users must approve: the task after the first of four approvals"><figcaption><p>All users must approve: the task after the first of four approvals</p></figcaption></figure>
 
-### **5. Promoter Assignment**
+3. The approvers who are still needed see **Approve** and **Reject**.
 
-Use the **Promoter** assignment type when the user who promotes the change must review and confirm it before the pipeline proceeds.
+<figure><img src="../../../.gitbook/assets/The task as seen by a user who still has to approve (2).png" alt="The task as seen by a user who still has to approve"><figcaption><p>The task as seen by a user who still has to approve</p></figcaption></figure>
 
-**To configure Promoter assignment:**
+4. When the last approval that is needed arrives, the task is completed. Approvers who were not needed show **No action**.
 
-1. In **Assign To**, select **Promoter**. No approval rule is required.
-2. After the change is promoted, the promoter receives the Approval Task in **My Tasks** and can approve or reject it.
+What you see for each rule:
 
-This assignment type works in the same way as before.
+**All users must approve:** every user must show Approved.
 
-<figure><img src="../../../.gitbook/assets/image (2529).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/All four users have approved (2).png" alt="All four users have approved"><figcaption><p>All four users have approved</p></figcaption></figure>
 
-### **6. Save the Pipeline and Promote a User Story**
+**Number of users must approve:** **Required Approvals** shows the number that is needed.
 
-#### **6.1 Save the Pipeline**
+<figure><img src="../../../.gitbook/assets/One of the two required approvals is done (2).png" alt="One of the two required approvals is done"><figcaption><p>One of the two required approvals is done</p></figcaption></figure>
 
-1. Go to **Advanced Settings** and configure the optional settings, if required.
-2. Select **Save**. A success message appears confirming that the pipeline has been saved.
+<figure><img src="../../../.gitbook/assets/Both required approvals are done, and the other users show No action (2).png" alt="Both required approvals are done, and the other users show No action"><figcaption><p>Both required approvals are done, and the other users show No action</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2530).png" alt=""><figcaption></figcaption></figure>
+**One user from each role must approve:** the users are listed under their roles. When a role has its approval, the other roles can still be pending.
 
-### **7. Promote a User Story**
+<figure><img src="../../../.gitbook/assets/Developer has its approval, and Tester is still pending (2).png" alt="Developer has its approval, and Tester is still pending"><figcaption><p>Developer has its approval, and Tester is still pending</p></figcaption></figure>
 
-1. In the left menu, under **Change Management**, select **User Stories**.
-2. Open an existing user story. To create a new one:
-   * Select **Create New User Story**.
-   * Enter the summary and select **Create**.
-   * Open the newly created user story.
-3. In **Release Pipeline**, select the pipeline you created.
-4. If the pipeline uses Custom assignments, select the required **Component**.
-5. If the user story has no artifacts to deploy, select the **No Artifacts** checkbox.
-6. Select **Save**, then select **Promote**.
+<figure><img src="../../../.gitbook/assets/Both roles have an approval, and the task is completed (2).png" alt="Both roles have an approval, and the task is completed"><figcaption><p>Both roles have an approval, and the task is completed</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2531).png" alt=""><figcaption></figcaption></figure>
+**Number of users to approve from each role:** **Required Approvals** is the number needed from each role.
 
-The release pipeline starts, and the first Approval Task is assigned to the configured approvers. In the **User Stories** list, **Pipeline Stage** displays the current stage, and **Pipeline Status** displays the task that is waiting for action.
+<figure><img src="../../../.gitbook/assets/Each role has reached the required number, which is 1 (2).png" alt="Each role has reached the required number, which is 1"><figcaption><p>Each role has reached the required number, which is 1</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2533).png" alt=""><figcaption></figcaption></figure>
+**Next:** follow the task until the pipeline is finished.
 
-### **8. Task Details: Approve a Task and View Its Status**
+## Step 8: Check the status in Pipeline Activity
 
-1. Sign in as an assigned approver. In the left menu, select **My Tasks**.
-2. Find the Approval Task. You can select **Approve** or **Reject** directly from the **Action** column, or open the task to review its details before making a decision.
+### 8.1 Open Pipeline Activity
 
-<figure><img src="../../../.gitbook/assets/image (2534).png" alt=""><figcaption></figcaption></figure>
+1. Open the task from My Tasks and select **Pipeline Activity**.
+2. Select a stage to see its tasks. A green line marks a completed task, and an orange line marks the task that is waiting.
 
-3\. Review the user story details, then select **Approve** or **Reject**.
+<figure><img src="../../../.gitbook/assets/The first task is completed and the second one is waiting (2).png" alt="The first task is completed and the second one is waiting"><figcaption><p>The first task is completed and the second one is waiting</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2535).png" alt=""><figcaption></figcaption></figure>
+3. For Role and Custom tasks, select the role names in **Assigned To** to see who can approve.
 
-If a comment is mandatory, enter your message before submitting the decision.
+<figure><img src="../../../.gitbook/assets/The users who can approve, with their roles (2).png" alt="The users who can approve, with their roles"><figcaption><p>The users who can approve, with their roles</p></figcaption></figure>
 
-* **Approve:** Your approval is recorded. The pipeline proceeds when the configured approval rule is satisfied.
-* **Reject:** The pipeline does not proceed.
+### 8.2 Open the View Approval Details dialog
 
-The task status and available actions depend on the selected approval rule.
+Under the task, select **View Approval Details**. It is available for every rule except "At least one user should approve", where one approval completes the task.
 
-#### **8.1** At least one user should approve
+| What it shows                  | Description                                                             |
+| ------------------------------ | ----------------------------------------------------------------------- |
+| **Approval Rule**              | The rule set for the task.                                              |
+| **Required Approvals**         | The number of approvals needed. Shown only for the rules with a number. |
+| **Assigned users** or **Role** | The approvers. For Role and Custom, they are grouped by role.           |
+| **Pending**                    | The approval is still needed.                                           |
+| **Approved**                   | The user has approved. The date, the time and the comment are shown.    |
+| **No action**                  | The user did not act, and the approval is no longer needed.             |
 
-_Applies to User, Role, and Custom assignments._
+<br>
 
-* All assigned users receive the task, and any one of them can approve it.
-* The first approval completes the task. No additional approvals are required.
-* All assigned users can open the task and view the approver's name in **Completed By**.
+<figure><img src="../../../.gitbook/assets/User three users have approved and one is pending (2).png" alt="User: three users have approved and one is pending"><figcaption><p>User: three users have approved and one is pending</p></figcaption></figure>
 
-**Example:** Four users receive the task. When one user approves it, the task is completed. All four users can view who approved it.
+<figure><img src="../../../.gitbook/assets/User, with a number one of two approvals is done (2).png" alt="User, with a number: one of two approvals is done"><figcaption><p>User, with a number: one of two approvals is done</p></figcaption></figure>
 
-<figure><img src="../../../.gitbook/assets/image (2536).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Custom one user from each role has approved (2).png" alt="Custom: one user from each role has approved"><figcaption><p>Custom: one user from each role has approved</p></figcaption></figure>
 
-#### **8.2 All Users Must Approve**
+### 8.3 Waiting or Completed?
 
-_Applies to User assignment._
+| Where you look    | Task is waiting                                                        | Task is completed                                                |
+| ----------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| My Tasks          | **Approve / Reject** or **Waiting for another approval**               | The task leaves the list. Your own approval is shown in History. |
+| Task page         | Status is **Needs to take action** or **Waiting for another approval** | **Approval Details** shows who approved.                         |
+| Pipeline Activity | Status is **WAITING**, with an orange line                             | Status is **COMPLETED**, with a green line and an End Time       |
+| User Stories list | **Pipeline Status** shows the name of the waiting task                 | **Pipeline Status** shows the next task                          |
 
-* All assigned users receive the task, and every user must approve it.
-* After submitting an approval, the status **Waiting for another approval** appears in **My Tasks** while other approvals are pending.
+**Note:** on the task page, **Pipeline Status** is the status of the whole pipeline and not of the task. It can show Waiting for a completed task, because a later task is still waiting.
 
-<figure><img src="../../../.gitbook/assets/image (2537).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/One completed and one waiting task in Pipeline Activity (2).png" alt="One completed and one waiting task in Pipeline Activity"><figcaption><p>One completed and one waiting task in Pipeline Activity</p></figcaption></figure>
 
-* Select **Waiting for another approval** to view which users have approved and which are still pending.
-* The same approval information is available under **Approval Details** when you open the task.
-* Users whose approvals are pending can still select **Approve** or **Reject**.
+When all tasks in a stage are completed, the next stage starts.
 
-<figure><img src="../../../.gitbook/assets/image (2538).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Three stages are completed, and the next stage has started (1).png" alt="Three stages are completed, and the next stage has started"><figcaption><p>Three stages are completed, and the next stage has started</p></figcaption></figure>
 
-**Example:** Four users receive the task. After the first approval, three approvals are still required. The task is completed only after all four users have approved it.
+**Next:** look back at the approvals at any time.
 
-#### **8.3 One User from Each Role Must Approve**
+## Step 9: See the history
 
-_Applies to Role and Custom assignments._
+### 9.1 Your approval history
 
-* All users in the assigned roles receive the task.
-* When one user from a role approves, that role's approval requirement is satisfied.
-* The status **Waiting for another approval** appears while other roles still require approval. Select it to view the approved and pending users for each role. The same information is available under **Approval Details** when you open the task.
-* Once a role has received its required approval, the remaining users in that role see **No action**.
+1. In **My Tasks**, tick **History** at the top right. The list shows your past tasks, with **Completed On**, **Completed By** and the result, such as **Approved**.
 
-<figure><img src="../../../.gitbook/assets/image (2539).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/Past approval tasks in My Tasks (2).png" alt="Past approval tasks in My Tasks"><figcaption><p>Past approval tasks in My Tasks</p></figcaption></figure>
 
-* Users whose approvals are still required can select **Approve** or **Reject**.
-* The task is completed only after every assigned role has at least one approval.
+2. Select the arrow at the end of the row to open the task. **Approval Details** shows each approver with the status, the date and time in **Acted On**, and the comment.
 
-<figure><img src="../../../.gitbook/assets/image (2540).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/A past task with its approval details (2).png" alt="A past task with its approval details"><figcaption><p>A past task with its approval details</p></figcaption></figure>
 
-**Example:** Four roles are assigned. After one user from the first role approves, the remaining three roles still need approval. The task is completed when all four roles have at least one approval.
+3. Clear **History** to return to the open tasks.
 
-#### **8.4 Number of Users Must Approve**
+### 9.2 Pipeline history
 
-_Applies to User assignment._
+In Pipeline Activity, select **History** at the top right. The list shows each run of the pipeline for the user story: who triggered it, when, the current stage and the current task.
 
-* This rule works similarly to the previous rules. The task also displays **Required Approvals**, which indicates the minimum number of approvals needed.
-* **Waiting for another approval** displays the users who have approved and those whose approvals are pending.
-
-<figure><img src="../../../.gitbook/assets/image (2541).png" alt=""><figcaption></figcaption></figure>
-
-* Users whose approvals are pending can select **Approve** or **Reject**.
-
-<figure><img src="../../../.gitbook/assets/image (2542).png" alt=""><figcaption></figcaption></figure>
-
-* Once the required number of approvals is reached, the task is completed. Users whose approvals are no longer needed see **No action**.
-
-<figure><img src="../../../.gitbook/assets/image (2543).png" alt=""><figcaption></figcaption></figure>
-
-**Example:** Four users are assigned, and **Required Approvals** is set to 2. After the first approval, one more approval is needed. Any two users can approve the task to complete it.
-
-#### **8.5 Number of Users to Approve from Each Role**
-
-_Applies to Role and Custom assignments._
-
-* All users in the assigned roles receive the task.
-* **Waiting for another approval** appears until every role reaches its required number of approvals.
-
-<figure><img src="../../../.gitbook/assets/image (2544).png" alt=""><figcaption></figcaption></figure>
-
-* **Approval Details** displays the users in each role and their approval status.
-* **Required Approvals** shows the minimum number of approvals needed from each role.
-* **No action** indicates that the user has not taken any action and their role has already met its approval requirement.
-
-<figure><img src="../../../.gitbook/assets/image (2545).png" alt=""><figcaption></figcaption></figure>
-
-**Example:** Four roles are assigned, and **Required Approvals** is set to 2. The task is completed when two users from each role have approved it.
-
-#### **8.6 Custom Assignment**
-
-* The task details and approval status work in the same way as for Role assignment.
-* The approvers are identified based on the roles mapped to the user story's selected component.
-* **Required Approvals** is displayed when you select an approval rule that requires a specific number of approvals.
-
-#### **8.7 Promoter Assignment**
-
-Promoter assignment works in the same way as before. The task details, status, and available actions remain unchanged.
-
-### **9. Pipeline Activity: Track Approvals**
-
-You can use **Pipeline Activity** to monitor the progress of approval tasks and view their assigned users and statuses.
-
-1. Open the task from **My Tasks** and select **Pipeline Activity**.
-2. Select a stage to view its tasks. Each task displays its assigned users and current status.
-   * A green line indicates a completed task.
-   * An orange line indicates a task waiting for action.
-3. For Role assignments, select the role names under **Assigned To** to view the users who can approve the task.
-
-<figure><img src="../../../.gitbook/assets/image (2546).png" alt=""><figcaption></figcaption></figure>
-
-#### **9.1 At Least One User Should Approve**
-
-_Applies to User, Role, and Custom assignments._
-
-* The task displays the existing details, including its status and the user who completed it.
-* **View Approval Details** is not displayed because the first approval completes the task.
-
-<figure><img src="../../../.gitbook/assets/image (2547).png" alt=""><figcaption></figcaption></figure>
-
-#### **9.2 All Users Must Approve**
-
-_Applies to User assignment._
-
-* The task displays **Approval Rule: All users must approve**.
-* Select **View Approval Details** to see which users have approved and which users are still pending.
-
-<figure><img src="../../../.gitbook/assets/image (2548).png" alt=""><figcaption></figcaption></figure>
-
-**Example:** Four users are assigned to the task. While the pipeline is running, select **View Approval Details** to check which users have approved and whose approvals are still required.
-
-#### **9.3 Number of Users Must Approve**
-
-_Applies to User assignment._
-
-* The task displays **Approval Rule: Number of users must approve**.
-* Select **View Approval Details** to view the approved and pending users, along with the **Required Approvals** count.
-
-<figure><img src="../../../.gitbook/assets/image (2549).png" alt=""><figcaption></figcaption></figure>
-
-**Example:** Four users are assigned, and the required number of approvals is set to 2. The approval details display **Required Approvals: 2**. Once any two users approve, the task is completed.
-
-#### **9.4 Role and Custom: Other Approval Rules**
-
-For Role and Custom assignments, the task details depend on the selected approval rule:
-
-* **One user from each role must approve:** The task displays the selected approval rule. **View Approval Details** lists the approved and pending users across the assigned roles.
-* **Number of users to approve from each role:** The task displays the approval rule and **Required Approvals** for each role.
-* **Custom assignment:** The approval details display the roles mapped to the selected component.
-
-<figure><img src="../../../.gitbook/assets/image (2550).png" alt=""><figcaption></figcaption></figure>
-
-<div><figure><img src="../../../.gitbook/assets/image (2551).png" alt=""><figcaption></figcaption></figure> <figure><img src="../../../.gitbook/assets/image (2553).png" alt=""><figcaption></figcaption></figure></div>
-
-#### Promoter Assignment
-
-Nothing has changed. The existing task details are shown, with no approval rule.
+<figure><img src="../../../.gitbook/assets/The pipeline history of a user story (2).png" alt="The pipeline history of a user story"><figcaption><p>The pipeline history of a user story</p></figcaption></figure>
